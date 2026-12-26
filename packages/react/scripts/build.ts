@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import babel from '@babel/core';
@@ -11,20 +11,23 @@ const require = createRequire(import.meta.url);
 
 // Uncompiled files stay out of dist, because a running dev server would load and keep them.
 const temp = path.join(root, '.tmp');
+const compiled = path.join(temp, 'dist');
 rmSync(temp, { recursive: true, force: true });
+mkdirSync(temp);
+// Theme identities hash the package name and the path inside the package, so the copy needs the same ones as dist.
+copyFileSync(path.join(root, 'package.json'), path.join(temp, 'package.json'));
 const tsc = path.join(path.dirname(require.resolve('typescript/package.json')), 'bin/tsc');
-execFileSync(process.execPath, [tsc, '-p', 'tsconfig.build.json', '--outDir', temp], { cwd: root, stdio: 'inherit' });
+execFileSync(process.execPath, [tsc, '-p', 'tsconfig.build.json', '--outDir', compiled], { cwd: root, stdio: 'inherit' });
 
-// StyleX gets the path in dist, not src: theme identities hash the file path that consumers resolve.
 const rules: Rule[] = [];
 const output = new Map<string, string>();
-for (const file of readdirSync(temp)) {
-  const code = readFileSync(path.join(temp, file), 'utf8');
+for (const file of readdirSync(compiled)) {
+  const filename = path.join(compiled, file);
+  const code = readFileSync(filename, 'utf8');
   if (!file.endsWith('.js')) {
     output.set(file, code);
     continue;
   }
-  const filename = path.join(dist, file);
   const result = babel.transformSync(code, {
     filename,
     babelrc: false,
@@ -36,7 +39,7 @@ for (const file of readdirSync(temp)) {
           dev: false,
           // A distinct prefix keeps an app's atomic classes from outranking the library's state styles.
           classNamePrefix: 'q',
-          unstable_moduleResolution: { type: 'commonJS', rootDir: root },
+          unstable_moduleResolution: { type: 'commonJS', rootDir: temp },
         },
       ],
     ],
