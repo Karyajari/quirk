@@ -6,3 +6,83 @@
 [data-mode='dark'] {
   color-scheme: dark;
 }
+
+/* Tags inside saved or edited rich text have no class of their own, so they need plain selectors. */
+.quirk-rich-text {
+  font-size: var(--quirk-text-base);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.quirk-rich-text :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, pre, hr) {
+  margin: 0;
+}
+.quirk-rich-text > * + * {
+  margin-block-start: var(--quirk-space-3);
+}
+.quirk-rich-text > * + :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: var(--quirk-space-6);
+}
+.quirk-rich-text :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--quirk-text-base);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--quirk-text-strong);
+}
+.quirk-rich-text h1 {
+  font-size: var(--quirk-text-2xl);
+}
+.quirk-rich-text h2 {
+  font-size: var(--quirk-text-xl);
+}
+.quirk-rich-text h3 {
+  font-size: var(--quirk-text-lg);
+}
+.quirk-rich-text :is(ul, ol) {
+  padding-inline-start: var(--quirk-space-6);
+}
+.quirk-rich-text ul {
+  list-style: disc;
+}
+.quirk-rich-text ol {
+  list-style: decimal;
+}
+.quirk-rich-text li::marker {
+  color: var(--quirk-text-subtle);
+}
+.quirk-rich-text a {
+  color: var(--quirk-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.quirk-rich-text blockquote {
+  padding-inline-start: var(--quirk-space-3);
+  border-inline-start: 2px solid var(--quirk-interact);
+  color: var(--quirk-text-subtle);
+}
+.quirk-rich-text code {
+  padding: 1px 4px;
+  border-radius: var(--quirk-radius-sm);
+  background-color: var(--quirk-fill);
+  font-family: var(--quirk-font-mono);
+  font-size: 0.9em;
+}
+.quirk-rich-text pre {
+  padding: 10px;
+  overflow-x: auto;
+  border-radius: var(--quirk-radius-md);
+  background-color: var(--quirk-recessed);
+  font-size: var(--quirk-text-sm);
+}
+.quirk-rich-text pre code {
+  padding: 0;
+  background-color: transparent;
+  font-size: inherit;
+}
+.quirk-rich-text hr {
+  height: 1px;
+  border: 0;
+  background-color: var(--quirk-line);
+}
+.quirk-rich-text hr.ProseMirror-selectednode {
+  outline: 2px solid var(--quirk-brand);
+}

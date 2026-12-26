@@ -39,7 +39,7 @@ async function prepare(name: 'next' | 'vite') {
   mkdirSync(path.join(app, 'components'), { recursive: true });
   cpSync(path.join(root, 'fixtures/shared'), path.join(app, 'components'), { recursive: true });
   // Optional peers, so every ejected component typechecks.
-  await sh(app, 'pnpm', 'add', '--no-lockfile', 'echarts@^6.1.0', 'shiki@^4.8.2', 'react-day-picker@^10.0.3');
+  await sh(app, 'pnpm', 'add', '--no-lockfile', 'echarts@^6.1.0', 'shiki@^4.8.2', 'react-day-picker@^10.0.3', '@tiptap/react@^3.35.3', '@tiptap/pm@^3.35.3', '@tiptap/starter-kit@^3.35.3');
   await sh(app, 'pnpm', 'build');
   // After the build, because Next.js generates its type declarations there.
   await sh(app, 'pnpm', 'exec', 'tsc', '--noEmit', '-p', '.');

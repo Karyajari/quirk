@@ -15,6 +15,8 @@
     "input-group",
     "sensitive-input",
     "textarea",
+    "rich-text-editor",
+    "code-input",
     "checkbox",
     "radio",
     "switch",

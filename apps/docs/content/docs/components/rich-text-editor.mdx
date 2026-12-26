@@ -1,0 +1,44 @@
+---
+title: Rich Text Editor
+description: Formatted text with a toolbar, built on Tiptap.
+---
+
+<Callout>The editor needs the optional [Tiptap](https://tiptap.dev) packages: `pnpm add @tiptap/react @tiptap/pm @tiptap/starter-kit`. Import it from `@quirk-ui/react/rich-text-editor`. The main entry leaves it out, so other pages do not load Tiptap.</Callout>
+
+<Preview name="rich-text-editor" />
+
+The value is HTML, and an empty document is an empty string. Give the editor a `name` to submit the HTML with a form. Set a `maxHeight` to scroll the text below the toolbar.
+
+Markdown shortcuts work while you type: `## ` starts a heading, `- ` a list, `> ` a quote and three backticks a code block.
+
+## Show the saved text
+
+Add the class `quirk-rich-text` to get the same look outside the editor:
+
+```tsx
+<div className="quirk-rich-text" dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
+```
+
+<Callout type="warn">Sanitize the HTML on your server before you show it. The editor only produces safe tags, but a request can be sent without the editor.</Callout>
+
+## Accessibility
+
+Arrow keys move between the toolbar buttons. Using a button with the keyboard keeps the focus in the toolbar. Without a `label`, pass `aria-label`. Translate the buttons with `labels`.
+
+## Props
+
+### RichTextEditor
+
+<auto-type-table path="rich-text-editor.tsx" name="RichTextEditorProps" />
+
+### RichTextEditorLabels
+
+<auto-type-table path="rich-text-editor.tsx" name="RichTextEditorLabels" />
+
+## Customize
+
+Copy the source into your project to add Tiptap extensions or change the toolbar. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject rich-text-editor
+```

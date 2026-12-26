@@ -68,6 +68,25 @@ export const PanelIcon = createIcon(
 );
 export const ArrowRightIcon = createIcon(<path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5" />);
 export const ExternalIcon = createIcon(<path d="M6 4h6v6m0-6-7.5 7.5" />);
+export const BoldIcon = createIcon(<path strokeWidth="2" d="M5 3h3.500a2.500 2.500 0 0 1 0 5H5V3Zm0 5h4.250a2.500 2.500 0 0 1 0 5H5V8Z" />);
+export const ItalicIcon = createIcon(<path d="M6.500 3h5M4.500 13h5M9.500 3l-3 10" />);
+export const UnderlineIcon = createIcon(<path d="M4.500 2.500v4.750a3.500 3.500 0 0 0 7 0V2.500M3.500 13.500h9" />);
+export const StrikethroughIcon = createIcon(<path d="M2.500 8h11M11 4.750C10.600 3.600 9.500 3 8 3 6.300 3 5 3.800 5 5.250c0 .7.300 1.200.8 1.600M5 11.250C5.400 12.400 6.500 13 8 13c1.700 0 3-.8 3-2.250 0-.4-.1-.8-.3-1.100" />);
+export const CodeIcon = createIcon(<path d="m5 4.500L1.750 8 5 11.500M11 4.500 14.250 8 11 11.500" />);
+export const CodeBlockIcon = createIcon(
+  <>
+    <rect x="2" y="3" width="12" height="10" rx="2" />
+    <path d="M6.500 6 4.500 8l2 2M9.500 6l2 2-2 2" />
+  </>,
+);
+export const Heading2Icon = createIcon(<path d="M2 3.500v9M8 3.500v9M2 8h6M10.750 8.750c.2-.8.8-1.250 1.550-1.250.9 0 1.600.6 1.600 1.400 0 1.300-1.900 1.900-3.150 3.600H14" />);
+export const Heading3Icon = createIcon(<path d="M2 3.500v9M8 3.500v9M2 8h6M10.750 7.500H14l-1.750 1.900c1.100 0 1.850.6 1.850 1.550s-.8 1.550-1.750 1.550c-.8 0-1.400-.35-1.650-1" />);
+export const BulletListIcon = createIcon(<path d="M6 4h8M6 8h8M6 12h8M2.500 4v.01M2.500 8v.01M2.500 12v.01" />);
+export const NumberedListIcon = createIcon(<path d="M7 4h7M7 8h7M7 12h7M2 3l1.250-.5V6M2 10.250c.3-.5.7-.75 1.200-.75.7 0 1.050.4 1.050.9 0 .8-1.100 1.300-2.100 2.350h2.200" />);
+export const QuoteIcon = createIcon(<path d="M3 3v10M6.500 5H14M6.500 8H14M6.500 11H11" />);
+export const LinkIcon = createIcon(<path d="M6.750 9.250a2.500 2.500 0 0 0 3.500 0l2.500-2.500a2.500 2.500 0 0 0-3.500-3.500l-.75.75M9.250 6.750a2.500 2.500 0 0 0-3.500 0l-2.500 2.500a2.500 2.500 0 0 0 3.500 3.500l.75-.75" />);
+export const UndoIcon = createIcon(<path d="M5.500 3 2.500 6l3 3M2.500 6H10a3.500 3.500 0 0 1 0 7H7" />);
+export const RedoIcon = createIcon(<path d="m10.500 3 3 3-3 3M13.500 6H6a3.500 3.500 0 0 0 0 7h3" />);
 
 /** Pointer that connects a popover or tooltip to its trigger. */
 export function PopupArrowIcon({ fill, stroke }: { fill: string; stroke: string }) {

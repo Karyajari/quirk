@@ -1,0 +1,36 @@
+---
+title: Code Input
+description: Text area for code, with syntax highlighting.
+---
+
+<Callout>Highlighting needs the optional `shiki` package: `pnpm add shiki`. Import the component from `@quirk-ui/react/code-input`. It loads Shiki in the browser on first use, and you can type before that.</Callout>
+
+<Preview name="code-input" />
+
+The input grows with its content. Set a `maxHeight` to scroll instead. Long lines never wrap.
+
+Set `lineNumbers` to number the lines. The numbers stay in place when the code scrolls sideways, and they are not copied or read aloud.
+
+It is a plain text area underneath, so forms, `name` and `required` work as usual. It has no autocomplete or error markers. For those, use a full editor such as CodeMirror.
+
+## Accessibility
+
+- `Tab` indents, and `Shift` + `Tab` takes one level away. With several lines selected, both change all of them.
+- To leave with the keyboard, press `Escape` and then `Tab`. Screen readers hear this from `keyboardHint`, so translate it with the rest of your text.
+- `Enter` keeps the indentation of the line.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### CodeInput
+
+<auto-type-table path="code-input.tsx" name="CodeInputProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject code-input
+```
