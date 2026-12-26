@@ -1,6 +1,6 @@
 {
   "name": "@quirk-ui/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Accessible, typed React components styled with StyleX.",
   "license": "MIT",
   "repository": {
