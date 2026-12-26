@@ -64,8 +64,8 @@ Before the first automatic release:
 
 - Create the `quirk-ui` organisation on npm.
 - Publish both packages once by hand: `pnpm changeset version`, commit, then `pnpm release`.
-- Add `.github/workflows/release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers) for each package.
 - Allow GitHub Actions to create pull requests in the repository settings.
+- Add `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers) for each package, with `npm publish` as an allowed action. npm removes it if nothing is published through it within two days, so do this right before a release.
 
 ## License
 
