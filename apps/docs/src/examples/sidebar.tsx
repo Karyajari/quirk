@@ -1,6 +1,5 @@
 'use client';
 
-import { Breadcrumbs, BreadcrumbCurrent, BreadcrumbLink } from '@quirk-ui/react/breadcrumbs';
 import { ArrowRightIcon, CopyIcon, InfoIcon, SearchIcon } from '@quirk-ui/react/icons';
 import {
   Sidebar,
@@ -50,12 +49,8 @@ export default function Example() {
           </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset style={{ display: 'flex', alignItems: 'start', gap: 8, padding: 12 }}>
+      <SidebarInset style={{ padding: 12 }}>
         <SidebarTrigger />
-        <Breadcrumbs style={{ marginBlock: 6 }}>
-          <BreadcrumbLink href="#">Home</BreadcrumbLink>
-          <BreadcrumbCurrent>Explore</BreadcrumbCurrent>
-        </Breadcrumbs>
       </SidebarInset>
     </SidebarProvider>
   );

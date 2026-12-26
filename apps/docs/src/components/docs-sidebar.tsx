@@ -129,7 +129,9 @@ export function DocsSidebar({ sections }: { sections: NavigationSection[] }) {
 
 export function DocsBar() {
   const { isMobile } = useSidebar();
-  const page = useMatch({ from: '/docs/$', shouldThrow: false })?.loaderData;
+  const isGallery = useMatch({ from: '/docs/gallery', shouldThrow: false }) !== undefined;
+  const content = useMatch({ from: '/docs/$', shouldThrow: false })?.loaderData;
+  const page = isGallery ? { title: 'Gallery', parents: [] } : content;
   return (
     <div {...stylex.props(styles.bar)}>
       <SidebarTrigger />

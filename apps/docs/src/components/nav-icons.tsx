@@ -17,6 +17,14 @@ export const navIcons: Record<string, ReactNode> = {
       <path d="m4.750 6 2 2-2 2M8.500 10h2.750" />
     </>,
   ),
+  Gallery: icon(
+    <>
+      <rect x="2" y="2.500" width="5" height="6.500" rx="1.250" />
+      <rect x="2" y="11.500" width="5" height="2" rx="1" />
+      <rect x="9.500" y="2.500" width="4.500" height="3" rx="1.250" />
+      <rect x="9.500" y="8" width="4.500" height="5.500" rx="1.250" />
+    </>,
+  ),
   Actions: icon(<path d="m3 3 4 10.500 1.750-4.750L13.500 7 3 3Z" />),
   Forms: icon(
     <>

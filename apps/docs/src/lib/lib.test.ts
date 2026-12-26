@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { brandAt } from './brand-hue.ts';
 import { cursorPath } from './cursor-path.ts';
+import { galleryItems } from './gallery.ts';
 import { navigationSections } from './navigation.ts';
 import { groupResults } from './search-results.ts';
 
@@ -55,4 +56,15 @@ test('a cursor path starts and ends exactly at its points and arcs in between', 
   assert.deepEqual([path[0], path.at(-1)], [{ x: 10, y: 20 }, { x: 110, y: 20 }]);
   const height = Math.max(...path.map(({ y }) => y - 20));
   assert.ok(height > 9 && height <= 10, `the arc is ${height} high`);
+});
+
+test('an example belongs to the page with the longest matching name', () => {
+  const pages = ['input', 'input-group', 'date-picker'].map((slug) => ({ title: slug, url: `/docs/components/${slug}` }));
+  const items = galleryItems([{ pages }], ['date-picker-range', 'input-group', 'date-picker', 'input']);
+  assert.deepEqual(items.map(({ example, title, variant }) => [example, title, variant]), [
+    ['input', 'input', ''],
+    ['input-group', 'input-group', ''],
+    ['date-picker', 'date-picker', ''],
+    ['date-picker-range', 'date-picker', 'range'],
+  ]);
 });

@@ -135,6 +135,9 @@ function Home() {
           <span {...stylex.props(styles.brand)}>
             <Logo size={24} /> Quirk UI
           </span>
+          <LinkButton variant="ghost" render={<PageLink href="/docs/gallery" />}>
+            Gallery
+          </LinkButton>
           <LinkButton variant="ghost" render={<PageLink href="/docs" />}>
             Docs
           </LinkButton>

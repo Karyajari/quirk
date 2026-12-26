@@ -14,7 +14,7 @@ const people = ['Ayu', 'Bima', 'Citra', 'Dewi', 'Eka'];
 export default function Example() {
   return (
     <Combobox label="Reviewers" multiple items={people} defaultValue={['Ayu', 'Citra']}>
-      <ComboboxChips itemToLabel={(person: string) => person} placeholder="Add a reviewer" style={{ width: 320 }} />
+      <ComboboxChips itemToLabel={(person: string) => person} placeholder="Add a reviewer" style={{ width: 320, maxWidth: '100%' }} />
       <ComboboxContent>
         <ComboboxEmpty />
         <ComboboxList>

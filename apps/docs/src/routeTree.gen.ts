@@ -16,6 +16,7 @@ import { Route as LlmsFullDottxtRouteImport } from './routes/llms-full[.]txt'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as ApiSearchRouteImport } from './routes/api/search'
 import { Route as DocsSplatRouteImport } from './routes/docs/$'
+import { Route as DocsGalleryRouteImport } from './routes/docs/gallery'
 import { Route as DocsChar123Char125DotmdRouteImport } from './routes/docs/{$}[.]md'
 import { Route as OgSplatRouteImport } from './routes/og/$'
 
@@ -54,6 +55,11 @@ const DocsSplatRoute = DocsSplatRouteImport.update({
   path: '/$',
   getParentRoute: () => DocsRouteRoute,
 } as any)
+const DocsGalleryRoute = DocsGalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => DocsRouteRoute,
+} as any)
 const DocsChar123Char125DotmdRoute = DocsChar123Char125DotmdRouteImport.update({
   id: '/{$}.md',
   path: '/{$}.md',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/llms.txt': typeof LlmsDottxtRoute
   '/api/search': typeof ApiSearchRoute
   '/docs/$': typeof DocsSplatRoute
+  '/docs/gallery': typeof DocsGalleryRoute
   '/docs/{$}.md': typeof DocsChar123Char125DotmdRoute
   '/og/$': typeof OgSplatRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/llms.txt': typeof LlmsDottxtRoute
   '/api/search': typeof ApiSearchRoute
   '/docs/$': typeof DocsSplatRoute
+  '/docs/gallery': typeof DocsGalleryRoute
   '/docs/{$}.md': typeof DocsChar123Char125DotmdRoute
   '/og/$': typeof OgSplatRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/llms.txt': typeof LlmsDottxtRoute
   '/api/search': typeof ApiSearchRoute
   '/docs/$': typeof DocsSplatRoute
+  '/docs/gallery': typeof DocsGalleryRoute
   '/docs/{$}.md': typeof DocsChar123Char125DotmdRoute
   '/og/$': typeof OgSplatRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/api/search'
     | '/docs/$'
+    | '/docs/gallery'
     | '/docs/{$}.md'
     | '/og/$'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/api/search'
     | '/docs/$'
+    | '/docs/gallery'
     | '/docs/{$}.md'
     | '/og/$'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/api/search'
     | '/docs/$'
+    | '/docs/gallery'
     | '/docs/{$}.md'
     | '/og/$'
   fileRoutesById: FileRoutesById
@@ -196,6 +208,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsSplatRouteImport
       parentRoute: typeof DocsRouteRoute
     }
+    '/docs/gallery': {
+      id: '/docs/gallery'
+      path: '/gallery'
+      fullPath: '/docs/gallery'
+      preLoaderRoute: typeof DocsGalleryRouteImport
+      parentRoute: typeof DocsRouteRoute
+    }
     '/docs/{$}.md': {
       id: '/docs/{$}.md'
       path: '/{$}.md'
@@ -215,11 +234,13 @@ declare module '@tanstack/react-router' {
 
 interface DocsRouteRouteChildren {
   DocsSplatRoute: typeof DocsSplatRoute
+  DocsGalleryRoute: typeof DocsGalleryRoute
   DocsChar123Char125DotmdRoute: typeof DocsChar123Char125DotmdRoute
 }
 
 const DocsRouteRouteChildren: DocsRouteRouteChildren = {
   DocsSplatRoute: DocsSplatRoute,
+  DocsGalleryRoute: DocsGalleryRoute,
   DocsChar123Char125DotmdRoute: DocsChar123Char125DotmdRoute,
 }
 
