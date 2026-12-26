@@ -2,6 +2,7 @@
   "name": "@quirk-ui/cli",
   "version": "0.1.0",
   "description": "Copies Quirk component source into your project.",
+  "homepage": "https://quirk.karyajari.id/docs/cli",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/Karyajari/quirk.git", "directory": "packages/cli" },
   "type": "module",

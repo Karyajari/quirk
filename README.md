@@ -1,9 +1,35 @@
-# Quirk UI
+<p align="center">
+  <a href="https://quirk.karyajari.id"><img src="apps/docs/public/logo.svg" width="96" height="96" alt="Quirk UI logo"></a>
+</p>
 
-Typed, accessible React components styled with [StyleX](https://stylexjs.com). The look follows [Kumo](https://kumo-ui.com), Cloudflare's design system.
+<h1 align="center">Quirk UI</h1>
+
+<p align="center">Typed, accessible React components styled with <a href="https://stylexjs.com">StyleX</a>.</p>
+
+<p align="center">
+  <a href="https://quirk.karyajari.id/docs">Docs</a> ·
+  <a href="https://quirk.karyajari.id/docs/gallery">Gallery</a> ·
+  <a href="https://quirk.karyajari.id/docs/theming">Theming</a> ·
+  <a href="https://quirk.karyajari.id/docs/cli">CLI</a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/@quirk-ui/react"><img src="https://img.shields.io/npm/v/@quirk-ui/react?label=@quirk-ui%2Freact&color=007956" alt="@quirk-ui/react on npm"></a>
+  <a href="https://www.npmjs.com/package/@quirk-ui/cli"><img src="https://img.shields.io/npm/v/@quirk-ui/cli?label=@quirk-ui%2Fcli&color=007956" alt="@quirk-ui/cli on npm"></a>
+  <img src="https://img.shields.io/badge/license-MIT-007956" alt="MIT license">
+</p>
+
+<a href="https://quirk.karyajari.id/docs/gallery">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/images/gallery-dark.png">
+    <img src=".github/images/gallery-light.png" alt="The gallery page, with live buttons, menus and forms">
+  </picture>
+</a>
+
+## Install
 
 ```bash
-pnpm add @quirk-ui/react @stylexjs/stylex
+npm install @quirk-ui/react @stylexjs/stylex
 ```
 
 ```tsx
@@ -13,11 +39,19 @@ import { Button } from '@quirk-ui/react/button';
 export const Save = () => <Button variant="primary">Save</Button>;
 ```
 
-To change more than tokens and `sx` allow, copy the source of a component into your project:
+[The installation guide](https://quirk.karyajari.id/docs/installation) covers the browser targets and the StyleX setup for Next.js and Vite.
+
+## Make it yours
+
+1. **Theme it.** Every colour, radius and size is a `--quirk-*` CSS variable. [Theming](https://quirk.karyajari.id/docs/theming)
+2. **Adjust one place.** Components take StyleX styles through `sx`.
+3. **Own the source.** Copy a component into your project and edit it. [CLI](https://quirk.karyajari.id/docs/cli)
 
 ```bash
 npx @quirk-ui/cli eject button
 ```
+
+The look follows [Kumo](https://kumo-ui.com), Cloudflare's design system.
 
 ## Repository
 
@@ -44,8 +78,6 @@ pnpm test:fixtures  # packed packages in real apps
 
 After you change a component, run `pnpm build` so the docs pick it up.
 
-Set `VITE_SITE_URL` (for example `https://example.com`, no slash at the end) when you build the docs for a public site. Link previews need it, because `og:image` must be an absolute URL. The docs also need a Node server: the share images and the `.md` pages are drawn on request.
-
 To add a component `x`:
 
 1. Write `packages/react/src/x.tsx` and export it from `src/index.ts`.
@@ -54,18 +86,22 @@ To add a component `x`:
 
 A React context that two files share belongs in a `.ts` file. The CLI only copies `.tsx` files, so ejected and npm components keep using the same context.
 
+## Deploy the docs
+
+```bash
+pnpm build
+pnpm --filter docs run deploy
+```
+
+This builds the site as static files and uploads them to Cloudflare Workers at [quirk.karyajari.id](https://quirk.karyajari.id). Run `pnpm --filter docs exec cf auth login` once before it. The address is set in `apps/docs/cloudflare.config.ts` and in the `deploy` script, because link previews need absolute URLs.
+
 ## Release
 
 1. Run `pnpm changeset` in each pull request that changes a package.
 2. Merging to `main` opens a pull request with the version changes.
 3. Merging that one publishes to npm.
 
-Before the first automatic release:
-
-- Create the `quirk-ui` organisation on npm.
-- Publish both packages once by hand: `pnpm changeset version`, commit, then `pnpm release`.
-- Allow GitHub Actions to create pull requests in the repository settings.
-- Add `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers) for each package, with `npm publish` as an allowed action. npm removes it if nothing is published through it within two days, so do this right before a release.
+Publishing uses `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers), so there is no npm token. npm removes a new trusted publisher if nothing is published through it within two days.
 
 ## License
 
