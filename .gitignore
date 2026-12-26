@@ -10,3 +10,5 @@ out
 __screenshots__
 .vitest-attachments
 next-env.d.ts
+.cloudflare
+.wrangler

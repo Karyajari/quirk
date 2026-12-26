@@ -1,11 +1,14 @@
 import { SidebarInset, SidebarProvider } from '@quirk-ui/react/sidebar';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
+import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions';
 import { DocsBar, DocsSidebar } from '@/components/docs-sidebar';
 import { navigationSections } from '@/lib/navigation';
 import { source } from '@/lib/source';
 
-const getSections = createServerFn().handler(() => navigationSections(source.getPageTree().children));
+const getSections = createServerFn()
+  .middleware([staticFunctionMiddleware])
+  .handler(() => navigationSections(source.getPageTree().children));
 
 export const Route = createFileRoute('/docs')({
   loader: () => getSections(),

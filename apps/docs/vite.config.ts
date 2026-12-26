@@ -15,7 +15,7 @@ export default defineConfig({
   plugins: [
     fumadocsMdx(),
     stylex.vite({ useCSSLayers: { before: ['quirk'] } }),
-    // Text files such as /llms.txt have a server route instead.
+    // scripts/static-files.ts writes the text files.
     tanstackStart({ prerender: { enabled: true, filter: ({ path }) => !/\.(md|txt)$/.test(path) } }),
     react(),
   ],

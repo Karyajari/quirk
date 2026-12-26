@@ -4,6 +4,7 @@ import { space, type } from '@quirk-ui/react/tokens.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { createFileRoute, notFound } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
+import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions';
 import { getBreadcrumbItems } from 'fumadocs-core/breadcrumb';
 import { findNeighbour, type Item } from 'fumadocs-core/page-tree';
 import { Suspense, use } from 'react';
@@ -34,6 +35,7 @@ const styles = stylex.create({
 
 const getPage = createServerFn()
   .validator((slugs: string[]) => slugs)
+  .middleware([staticFunctionMiddleware])
   .handler(({ data: slugs }) => {
     const page = source.getPage(slugs);
     if (!page) throw notFound();

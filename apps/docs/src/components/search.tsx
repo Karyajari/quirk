@@ -6,7 +6,7 @@ import { colors, space, type } from '@quirk-ui/react/tokens.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { useRouter } from '@tanstack/react-router';
 import type { SortedResult } from 'fumadocs-core/search';
-import { useFetchSearch } from 'fumadocs-core/search/client';
+import { useStaticSearch } from 'fumadocs-core/search/client';
 import { useEffect, useSyncExternalStore, type Dispatch, type SetStateAction } from 'react';
 import { groupResults } from '@/lib/search-results';
 
@@ -33,7 +33,7 @@ export function SearchButton({ onClick }: { onClick: () => void }) {
 
 export function Search({ open, setOpen }: { open: boolean; setOpen: Dispatch<SetStateAction<boolean>> }) {
   const router = useRouter();
-  const { search, onSearchChange, isLoading, data, error } = useFetchSearch();
+  const { search, onSearchChange, isLoading, data, error } = useStaticSearch();
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

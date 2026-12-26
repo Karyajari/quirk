@@ -5,5 +5,5 @@ import { source } from '@/lib/source';
 const search = createFromSource(source);
 
 export const Route = createFileRoute('/api/search')({
-  server: { handlers: { GET: ({ request }) => search.GET(request) } },
+  server: { handlers: { GET: () => search.staticGET() } },
 });

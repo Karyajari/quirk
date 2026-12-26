@@ -1,3 +1,6 @@
 packages:
   - packages/*
   - apps/*
+# Comes with cf, which only needs it for local Workers.
+allowBuilds:
+  workerd: false
