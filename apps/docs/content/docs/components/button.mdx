@@ -1,0 +1,30 @@
+---
+title: Button
+description: Runs an action. LinkButton looks the same and navigates.
+---
+
+<Preview name="button" />
+
+## Accessibility
+
+Icon-only shapes require an `aria-label`: TypeScript reports a missing one. A loading button keeps focus, sets `aria-busy` and ignores clicks.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### Button
+
+<auto-type-table path="button.tsx" name="ButtonProps" />
+
+### LinkButton
+
+<auto-type-table path="button.tsx" name="LinkButtonProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject button
+```

@@ -1,0 +1,87 @@
+---
+title: Theming
+description: Change colours, sizes and the colour mode.
+---
+
+Every colour, radius, size and duration is a CSS variable that starts with `--quirk-`. The names are stable.
+
+## Change a token everywhere
+
+Plain CSS is enough:
+
+```css title="app/globals.css"
+:root {
+  --quirk-brand: #6d28d9;
+  --quirk-text-link: light-dark(#6d28d9, #c4b5fd);
+  --quirk-radius-lg: 4px;
+}
+```
+
+`light-dark()` takes the light value first. The brand colour fills primary buttons and everything that is selected. The text on it is light, so a pale brand colour also needs a darker `--quirk-text-on-brand`. Links have their own token, because text needs more contrast than a fill.
+
+## Type-safe themes
+
+With [StyleX set up](/docs/installation#add-stylex), `createTheme` checks the token names:
+
+```tsx
+import { Button } from '@quirk-ui/react/button';
+import { colors } from '@quirk-ui/react/tokens.stylex';
+import * as stylex from '@stylexjs/stylex';
+
+const violet = stylex.createTheme(colors, {
+  '--quirk-brand': '#6d28d9',
+});
+
+export function Checkout() {
+  return (
+    <div {...stylex.props(violet)}>
+      <Button variant="primary">Pay</Button>
+    </div>
+  );
+}
+```
+
+## Dark mode
+
+Set `data-mode` on the root element. Without it, the page is light.
+
+```html
+<html data-mode="dark"></html>
+```
+
+To follow the system setting without a switch, use this instead:
+
+```css
+:root {
+  color-scheme: light dark;
+}
+```
+
+With `next-themes`, set `attribute="data-mode"`.
+
+## Theme part of a page
+
+A theme or `data-mode` also works on a nested element. Dialogs, menus and other popups render at the end of the page, outside that element. Wrap the region in [`PortalProvider`](/docs/components/portal) so they keep its look.
+
+A nested `data-mode` needs the [browser targets](/docs/installation#set-the-browser-targets) from the install guide.
+
+## Style one component
+
+Every component accepts `sx`, `className` and `style`. Styles in `sx` replace the component's own styles per property:
+
+```tsx
+import { Button } from '@quirk-ui/react/button';
+import * as stylex from '@stylexjs/stylex';
+
+const styles = stylex.create({
+  wide: { paddingInline: 40 },
+});
+
+export const Wide = () => <Button sx={styles.wide}>Continue</Button>;
+```
+
+## All tokens
+
+Import these from `@quirk-ui/react/tokens.stylex`.
+
+<TokenSource />

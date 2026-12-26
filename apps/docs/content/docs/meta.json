@@ -1,0 +1,9 @@
+{
+  "pages": [
+    "index",
+    "installation",
+    "theming",
+    "cli",
+    "components"
+  ]
+}

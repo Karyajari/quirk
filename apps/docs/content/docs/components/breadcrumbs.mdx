@@ -1,0 +1,34 @@
+---
+title: Breadcrumbs
+description: Path from the root to the current page.
+---
+
+<Preview name="breadcrumbs" />
+
+## Accessibility
+
+The path is a labelled navigation landmark, and the last step has `aria-current="page"`. Each step must be a direct child, not wrapped in a fragment.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### Breadcrumbs
+
+<auto-type-table path="breadcrumbs.tsx" name="BreadcrumbsProps" />
+
+### BreadcrumbLink
+
+<auto-type-table path="breadcrumbs.tsx" name="BreadcrumbLinkProps" />
+
+### BreadcrumbCurrent
+
+<auto-type-table path="breadcrumbs.tsx" name="BreadcrumbCurrentProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject breadcrumbs
+```

@@ -1,0 +1,32 @@
+---
+title: Tooltip
+description: Hint on hover or keyboard focus.
+---
+
+<Preview name="tooltip" />
+
+The first tooltip waits before it opens. Wrap neighbouring ones in `TooltipProvider`, and the next one opens at once. The sidebar does this for its icons.
+
+## Accessibility
+
+Touch users and screen readers do not get tooltips. The trigger needs its own name, and nothing important may exist only in a tooltip.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### Tooltip
+
+<auto-type-table path="tooltip.tsx" name="TooltipProps" />
+
+### TooltipProvider
+
+<auto-type-table path="tooltip.tsx" name="TooltipProviderProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject tooltip
+```

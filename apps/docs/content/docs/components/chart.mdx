@@ -1,0 +1,52 @@
+---
+title: Chart
+description: Time series and custom charts drawn with ECharts.
+---
+
+<Callout>Charts need the optional `echarts` package: `pnpm add echarts`. Import them from `@quirk-ui/react/chart`. The main entry leaves them out, so other pages do not load ECharts.</Callout>
+
+<Preview name="chart" />
+
+## Stacked bars
+
+Set `type` to `bar` to stack the series, or to `area` to fill below the lines.
+
+<Preview name="chart-bar" />
+
+## Custom charts
+
+`Chart` takes any ECharts option. Use the function form to draw with the theme colours. It redraws when the colour mode or a theme changes. Line, bar, grid and tooltip are registered. Add other parts with `use()` from `echarts/core`.
+
+<Preview name="chart-custom" />
+
+## Accessibility
+
+`aria-label` is required. `TimeseriesChart` also offers every value as a table. With `Chart`, provide the numbers as text yourself.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### TimeseriesChart
+
+<auto-type-table path="chart.tsx" name="TimeseriesChartProps" />
+
+### Chart
+
+<auto-type-table path="chart.tsx" name="ChartProps" />
+
+### TimeseriesSeries
+
+<auto-type-table path="chart.tsx" name="TimeseriesSeries" />
+
+### ChartColors
+
+<auto-type-table path="chart.tsx" name="ChartColors" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject chart
+```

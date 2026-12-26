@@ -1,0 +1,46 @@
+---
+title: Command Palette
+description: Searchable list of pages and actions in a dialog.
+---
+
+<Preview name="command-palette" />
+
+## Accessibility
+
+Focus stays in the search field. Arrow keys move the highlight, Enter runs the command and Escape closes. The palette does not register a shortcut: add one where you keep the `open` state.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### CommandPalette
+
+<auto-type-table path="command-palette.tsx" name="CommandPaletteProps" />
+
+### CommandInput
+
+<auto-type-table path="command-palette.tsx" name="CommandInputProps" />
+
+### CommandList
+
+<auto-type-table path="command-palette.tsx" name="CommandListProps" />
+
+### CommandGroup
+
+<auto-type-table path="command-palette.tsx" name="CommandGroupProps" />
+
+### CommandItem
+
+<auto-type-table path="command-palette.tsx" name="CommandItemProps" />
+
+### CommandFooter
+
+<auto-type-table path="command-palette.tsx" name="CommandFooterProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject command-palette
+```

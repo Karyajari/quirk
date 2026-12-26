@@ -1,0 +1,16 @@
+{
+  "plugins": ["typescript", "react", "jsx-a11y", "unicorn", "oxc"],
+  "jsPlugins": ["@stylexjs/eslint-plugin"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "@stylexjs/valid-styles": "error",
+    "@stylexjs/valid-shorthands": "error",
+    "@stylexjs/no-unused": "error",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/control-has-associated-label": "off",
+    "jsx-a11y/no-noninteractive-tabindex": ["error", { "roles": ["tabpanel", "region"] }],
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error"
+  },
+  "ignorePatterns": ["**/dist/**", "**/.next/**", "**/.source/**", "**/next-env.d.ts", "**/.tmp/**"]
+}

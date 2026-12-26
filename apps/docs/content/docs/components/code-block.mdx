@@ -1,0 +1,28 @@
+---
+title: Code Block
+description: Highlighted code with a copy button.
+---
+
+<Callout>Highlighting needs the optional `shiki` package: `pnpm add shiki`. Import the component from `@quirk-ui/react/code-block`. It loads Shiki in the browser on first use. When the page is static, highlight on the server instead and pass the result as `children`.</Callout>
+
+<Preview name="code-block" />
+
+## Accessibility
+
+Long lines scroll, and the block can be focused to scroll it by keyboard.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### CodeBlock
+
+<auto-type-table path="code-block.tsx" name="CodeBlockProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject code-block
+```

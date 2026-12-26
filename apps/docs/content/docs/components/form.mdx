@@ -1,0 +1,26 @@
+---
+title: Form
+description: Validates its fields and shows messages next to them.
+---
+
+<Preview name="form" />
+
+## Accessibility
+
+A failed submit moves focus to the first invalid field. Messages come from the browser, in its language. Pass server errors by field name through `errors`.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### Form
+
+<auto-type-table path="form.tsx" name="FormProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject form
+```

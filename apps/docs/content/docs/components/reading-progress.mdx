@@ -1,0 +1,34 @@
+---
+title: Reading Progress
+description: Glowing line that shows how far the reader has scrolled.
+---
+
+<Preview name="reading-progress" />
+
+Put it last inside a bar with `position: sticky`. It sits on the bottom edge of that bar and follows the closest container that scrolls, which is the page if there is no other. The tip reaches the far side at 90% of the scroll, and the rest of the line slides out by the end. An ancestor with `overflow: hidden` counts as such a container, so use `overflow: clip` there.
+
+The line takes its colour from `color`, so `sx` or `style` can change it.
+
+## Browser support
+
+The line uses CSS scroll timelines and no JavaScript. It works in Chrome and Edge 115, Firefox 159, Safari 26, and newer. In older browsers it stays hidden.
+
+## Accessibility
+
+It is decorative and hidden from screen readers, which report the position in the page themselves.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### ReadingProgress
+
+<auto-type-table path="reading-progress.tsx" name="ReadingProgressProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject reading-progress
+```

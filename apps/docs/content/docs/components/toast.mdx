@@ -1,0 +1,58 @@
+---
+title: Toast
+description: Short message that appears over the page.
+---
+
+<Preview name="toast" />
+
+## Usage
+
+Place `ToastProvider` once near the root of the app, then call `useToast()` in any component below it. For code outside React, create a manager and pass it to the provider:
+
+```tsx
+import { createToastManager, ToastProvider } from '@quirk-ui/react/toast';
+
+export const toasts = createToastManager();
+
+export function App() {
+  return <ToastProvider toastManager={toasts}>…</ToastProvider>;
+}
+
+toasts.add({ type: 'success', title: 'Saved' });
+```
+
+## Follow a promise
+
+`promise` shows a spinner until the promise settles, then turns the same toast into the result. Each state only shows its own text. It takes a string for the title, an object, or a function that gets the result:
+
+```tsx
+toast.promise(deploy(), {
+  loading: 'Deploying…',
+  success: (url) => ({ title: 'Deployed', description: url }),
+  error: 'Deploy failed',
+});
+```
+
+## Accessibility
+
+Toasts are announced without moving focus. F6 moves focus to them, Escape closes one, and hovering pauses the timer. Do not put the only copy of important information in a toast.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### ToastProvider
+
+<auto-type-table path="toast.tsx" name="ToastProviderProps" />
+
+### ToastOptions
+
+<auto-type-table path="toast.tsx" name="ToastOptions" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject toast
+```

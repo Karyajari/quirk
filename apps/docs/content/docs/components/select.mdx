@@ -1,0 +1,44 @@
+---
+title: Select
+description: Picks from a list.
+---
+
+<Preview name="select" />
+
+## Groups
+
+Pass children to control the list. Keep `items`: the closed select reads its label from there.
+
+<Preview name="select-groups" />
+
+## Accessibility
+
+Arrow keys and typing move through the options. Set `multiple` to pick several. Use a [Combobox](/docs/components/combobox) for long lists.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### Select
+
+<auto-type-table path="select.tsx" name="SelectProps" />
+
+### SelectItem
+
+<auto-type-table path="select.tsx" name="SelectItemProps" />
+
+### SelectGroup
+
+<auto-type-table path="select.tsx" name="SelectGroupProps" />
+
+### SelectOption
+
+<auto-type-table path="select.tsx" name="SelectOption" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject select
+```

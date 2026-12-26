@@ -1,0 +1,52 @@
+---
+title: Sidebar
+description: Main navigation that collapses to icons, and becomes a sheet on phones.
+---
+
+<Preview name="sidebar" page />
+
+## Usage
+
+`SidebarProvider` holds the open state. Control it with `open` and `onOpenChange`, for example to remember it in a cookie. `useSidebar()` gives any component inside access to that state. Collapsed items only show their `icon`, so give each top item and submenu one. Set `collapsible` to `offcanvas` to hide the sidebar completely, or to `none` to keep it open.
+
+Put the `SidebarTrigger` outside the `Sidebar`. On phones the sidebar is closed at first, and a trigger inside it could not be reached.
+
+## Accessibility
+
+The current page has `aria-current="page"`. Collapsed items show their name in a tooltip. Below 768px the sidebar is a modal sheet that traps focus. Give icons only as decoration: they are hidden from screen readers.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### SidebarProvider
+
+<auto-type-table path="sidebar.tsx" name="SidebarProviderProps" />
+
+### Sidebar
+
+<auto-type-table path="sidebar.tsx" name="SidebarProps" />
+
+### SidebarTrigger
+
+<auto-type-table path="sidebar.tsx" name="SidebarTriggerProps" />
+
+### SidebarGroup
+
+<auto-type-table path="sidebar.tsx" name="SidebarGroupProps" />
+
+### SidebarMenuItem
+
+<auto-type-table path="sidebar.tsx" name="SidebarMenuItemProps" />
+
+### SidebarSubmenu
+
+<auto-type-table path="sidebar.tsx" name="SidebarSubmenuProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject sidebar
+```

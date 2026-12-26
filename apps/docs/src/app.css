@@ -1,0 +1,15 @@
+@import '@quirk-ui/react/styles.css';
+
+@stylex;
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--quirk-text);
+  background: var(--quirk-canvas);
+}
+
+/* The highlighter writes both colours on each token. */
+[style*='--shiki-light'] {
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
+}

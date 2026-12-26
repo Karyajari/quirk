@@ -1,0 +1,26 @@
+---
+title: Portal Provider
+description: Keeps popups inside a themed part of the page.
+---
+
+<Preview name="portal" />
+
+## Accessibility
+
+Popups normally render at the end of the page, outside a nested theme or `data-mode`. This provider changes where they render, not how focus works.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### PortalProvider
+
+<auto-type-table path="portal.tsx" name="PortalProviderProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject portal
+```

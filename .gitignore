@@ -1,0 +1,12 @@
+node_modules
+dist
+.next
+.tanstack
+.source
+out
+*.tgz
+*.tsbuildinfo
+.tmp
+__screenshots__
+.vitest-attachments
+next-env.d.ts

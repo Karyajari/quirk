@@ -1,0 +1,17 @@
+{
+  "name": "@quirk-ui/cli",
+  "version": "0.0.0",
+  "description": "Copies Quirk component source into your project.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Edqe14/quirk.git", "directory": "packages/cli" },
+  "type": "module",
+  "bin": { "quirk": "./dist/cli.js" },
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\""
+  }
+}

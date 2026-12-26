@@ -1,0 +1,129 @@
+---
+title: Installation
+description: Add Quirk UI to a React 19 app.
+---
+
+## Install
+
+```npm
+npm install @quirk-ui/react @stylexjs/stylex
+```
+
+Import the stylesheet once, before your own styles:
+
+```tsx title="app/layout.tsx or src/main.tsx"
+import '@quirk-ui/react/styles.css';
+```
+
+Use a component:
+
+```tsx
+import { Button } from '@quirk-ui/react/button';
+
+export function Save() {
+  return <Button variant="primary">Save</Button>;
+}
+```
+
+You can also import from `@quirk-ui/react`. The chart and code block are the exceptions: they need extra packages, so they only have their own paths.
+
+## Set the browser targets
+
+The colours use the CSS `light-dark()` function. Some bundlers rewrite it for older browsers, and the rewritten form only supports one colour mode for the whole page. Set your targets so the function stays as it is.
+
+For every bundler:
+
+```json title="package.json"
+{
+  "browserslist": ["chrome 123", "edge 123", "firefox 120", "safari 17.5"]
+}
+```
+
+Vite does not read that list for its own CSS step, so it also needs:
+
+```ts title="vite.config.ts"
+export default defineConfig({
+  build: { cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'] },
+});
+```
+
+## Add StyleX
+
+You only need this step to pass your own StyleX styles to `sx`, to use `createTheme`, or to [copy component source](/docs/cli) into your project.
+
+The `useCSSLayers` option matters. It places your styles after the library's `quirk` layer, so yours win.
+
+### Next.js
+
+```npm
+npm install -D @stylexjs/babel-plugin @stylexjs/postcss-plugin
+```
+
+```js title="babel.config.js"
+module.exports = {
+  presets: ['next/babel'],
+  plugins: [
+    [
+      '@stylexjs/babel-plugin',
+      {
+        dev: process.env.NODE_ENV === 'development',
+        runtimeInjection: false,
+        unstable_moduleResolution: { type: 'commonJS', rootDir: __dirname },
+      },
+    ],
+  ],
+};
+```
+
+```js title="postcss.config.js"
+module.exports = {
+  plugins: {
+    '@stylexjs/postcss-plugin': {
+      // List every folder that contains StyleX styles.
+      include: ['app/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}'],
+      useCSSLayers: { before: ['quirk'] },
+      babelConfig: {
+        babelrc: false,
+        parserOpts: { plugins: ['typescript', 'jsx'] },
+        plugins: require('./babel.config.js').plugins,
+      },
+    },
+  },
+};
+```
+
+```css title="app/globals.css"
+@stylex;
+```
+
+Import `globals.css` in your root layout.
+
+<Callout type="warn">
+  Next.js does not load `babel.config.cjs` or `babel.config.mjs`. Keep the name `babel.config.js`, and leave `"type": "module"` out of `package.json`.
+</Callout>
+
+### Vite
+
+```npm
+npm install -D @stylexjs/unplugin
+```
+
+```ts title="vite.config.ts"
+import stylex from '@stylexjs/unplugin';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [stylex.vite({ useCSSLayers: { before: ['quirk'] } }), react()],
+});
+```
+
+The plugin adds its styles to a CSS file of your app, so import at least one, for example `src/app.css`.
+
+## With other CSS
+
+The library's styles are in a layer named `quirk`. CSS outside any layer always wins over it. If your reset is in a layer, declare that layer first:
+
+```css
+@layer reset, quirk;
+```

@@ -1,0 +1,44 @@
+---
+title: Dialog
+description: Modal window for a short task or a decision.
+---
+
+<Preview name="dialog" />
+
+## Confirm an action
+
+`AlertDialog` does not close on an outside click. It uses the same parts.
+
+<Preview name="dialog-alert" />
+
+## Accessibility
+
+Focus moves into the dialog, stays there, and returns to the trigger on close. `title` is required because it names the dialog. On small screens the dialog is a bottom sheet.
+
+## Props
+
+Parts that render an element also accept the attributes of that element.
+
+### Dialog
+
+<auto-type-table path="dialog.tsx" name="DialogProps" />
+
+### DialogTrigger
+
+<auto-type-table path="dialog.tsx" name="DialogTriggerProps" />
+
+### DialogContent
+
+<auto-type-table path="dialog.tsx" name="DialogContentProps" />
+
+### DialogClose
+
+<auto-type-table path="dialog.tsx" name="DialogCloseProps" />
+
+## Customize
+
+Copy the source into your project to change it. See the [CLI guide](/docs/cli).
+
+```npm
+npx @quirk-ui/cli eject dialog
+```

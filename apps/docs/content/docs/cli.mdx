@@ -1,0 +1,36 @@
+---
+title: Customize with the CLI
+description: Copy the source of a component into your project.
+---
+
+Try [tokens and `sx`](/docs/theming) first. When you need to change the structure or behaviour of a component, copy its source:
+
+```npm
+npx @quirk-ui/cli eject button
+```
+
+This writes `src/components/quirk/button.tsx`. Import from that file, and edit it as you like:
+
+```diff
+- import { Button } from '@quirk-ui/react/button';
++ import { Button } from '@/components/quirk/button';
+```
+
+The styles are compiled in your project, so [add StyleX](/docs/installation#add-stylex) first. The command tells you when it is missing.
+
+## What gets copied
+
+One file per component, from the version you have installed. The file keeps importing tokens and other components from `@quirk-ui/react`. So your copy still follows your theme, and it works together with the components you did not copy.
+
+Later releases do not change your copy. To update it, commit your changes, run the command with `--force` and compare the two versions.
+
+## Options
+
+| Command | Result |
+| --- | --- |
+| `eject` | Lists the components you can copy |
+| `eject button dialog` | Copies several components |
+| `eject button --dir app/ui` | Writes to another folder |
+| `eject button --force` | Replaces files that already exist |
+
+Without `--force`, the command writes nothing if one of the files exists.
