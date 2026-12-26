@@ -55,7 +55,7 @@ export function PageActions({ url, path }: { url: string; path: string }) {
 function Links({ markdownUrl, path }: { markdownUrl: string; path: string }) {
   const prompt = encodeURIComponent(`Read ${window.location.origin}${markdownUrl}, I want to ask questions about it.`);
   const links = [
-    { title: 'Open in GitHub', href: `https://github.com/Edqe14/quirk/blob/main/apps/docs/content/docs/${path}`, icon: github },
+    { title: 'Open in GitHub', href: `https://github.com/Karyajari/quirk/blob/main/apps/docs/content/docs/${path}`, icon: github },
     { title: 'View as Markdown', href: markdownUrl, icon: markdown },
     { title: 'Open in ChatGPT', href: `https://chatgpt.com/?hints=search&prompt=${prompt}`, icon: openai },
     { title: 'Open in Codex', href: `codex://new?prompt=${prompt}`, icon: openai },
