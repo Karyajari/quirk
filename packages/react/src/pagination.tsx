@@ -13,7 +13,7 @@ import { colors, space, type } from './tokens.stylex.js';
 const styles = stylex.create({
   root: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: space['--quirk-space-4'], width: '100%', fontSize: type['--quirk-text-sm'], lineHeight: 1.45, color: colors['--quirk-text-subtle'] },
   info: { margin: 0, fontVariantNumeric: 'tabular-nums' },
-  controls: { display: 'flex', alignItems: 'center', gap: space['--quirk-space-4'] },
+  controls: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: space['--quirk-space-4'] },
   pageSize: { display: 'flex', alignItems: 'center', gap: space['--quirk-space-2'] },
   pageSizeSelect: { width: 76 },
   input: { width: 50, marginInlineStart: 1, borderRadius: 0, textAlign: 'center', fontVariantNumeric: 'tabular-nums', zIndex: { default: null, ':focus': 1 } },

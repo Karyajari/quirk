@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import babel from '@babel/core';
@@ -9,15 +9,23 @@ const root = path.resolve(import.meta.dirname, '..');
 const dist = path.join(root, 'dist');
 const require = createRequire(import.meta.url);
 
-rmSync(dist, { recursive: true, force: true });
+// Uncompiled files stay out of dist, because a running dev server would load and keep them.
+const temp = path.join(root, '.tmp');
+rmSync(temp, { recursive: true, force: true });
 const tsc = path.join(path.dirname(require.resolve('typescript/package.json')), 'bin/tsc');
-execFileSync(process.execPath, [tsc, '-p', 'tsconfig.build.json'], { cwd: root, stdio: 'inherit' });
+execFileSync(process.execPath, [tsc, '-p', 'tsconfig.build.json', '--outDir', temp], { cwd: root, stdio: 'inherit' });
 
-// StyleX runs on dist, not src: theme identities hash the file path that consumers resolve.
+// StyleX gets the path in dist, not src: theme identities hash the file path that consumers resolve.
 const rules: Rule[] = [];
-for (const file of readdirSync(dist).filter((name) => name.endsWith('.js'))) {
+const output = new Map<string, string>();
+for (const file of readdirSync(temp)) {
+  const code = readFileSync(path.join(temp, file), 'utf8');
+  if (!file.endsWith('.js')) {
+    output.set(file, code);
+    continue;
+  }
   const filename = path.join(dist, file);
-  const result = babel.transformSync(readFileSync(filename, 'utf8'), {
+  const result = babel.transformSync(code, {
     filename,
     babelrc: false,
     configFile: false,
@@ -34,13 +42,21 @@ for (const file of readdirSync(dist).filter((name) => name.endsWith('.js'))) {
     ],
   });
   if (result?.code == null) throw new Error(`StyleX produced no output for ${file}`);
-  writeFileSync(filename, `${result.code}\n`);
+  output.set(file, `${result.code}\n`);
   rules.push(...((result.metadata as { stylex?: Rule[] }).stylex ?? []));
 }
 
 const base = readFileSync(path.join(root, 'src/base.css'), 'utf8');
 const css = stylexPlugin.processStylexRules(rules, { useLayers: true });
-writeFileSync(path.join(dist, 'styles.css'), `@layer quirk {\n${base}\n${css}\n}\n`);
+output.set('styles.css', `@layer quirk {\n${base}\n${css}\n}\n`);
 // TypeScript 6+ checks side-effect imports, so the stylesheet needs a declaration.
-writeFileSync(path.join(dist, 'styles.css.d.ts'), 'export {};\n');
+output.set('styles.css.d.ts', 'export {};\n');
+
+rmSync(temp, { recursive: true });
+mkdirSync(dist, { recursive: true });
+for (const [file, content] of output) {
+  const target = path.join(dist, file);
+  if (!existsSync(target) || readFileSync(target, 'utf8') !== content) writeFileSync(target, content);
+}
+for (const file of readdirSync(dist)) if (!output.has(file)) rmSync(path.join(dist, file), { recursive: true });
 console.log(`Built ${rules.length} style rules into dist/styles.css`);
