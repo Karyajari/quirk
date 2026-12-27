@@ -2,8 +2,9 @@
 
 import * as stylex from '@stylexjs/stylex';
 import { Field as BaseField } from '@base-ui/react/field';
-import { useState, type ClipboardEvent, type KeyboardEvent } from 'react';
+import { useContext, useEffect, useState, type ClipboardEvent, type ComponentProps, type KeyboardEvent } from 'react';
 import { FieldWrapper, type FieldTextProps } from './field.js';
+import { FormValuesContext } from './form-context.js';
 import { CloseIcon } from './icons.js';
 import { controlSizes, controlStyles } from './shared-styles.js';
 import { styleProps, type StyleProps } from './style-props.js';
@@ -53,24 +54,36 @@ export interface TagInputProps extends FieldTextProps, StyleProps {
   'aria-label'?: string;
 }
 
+function SubmittedTags({ name, tags, disabled }: { name: string; tags: readonly string[]; disabled?: boolean }) {
+  const formValues = useContext(FormValuesContext);
+  useEffect(() => {
+    formValues?.set(name, [...tags]);
+    return () => {
+      formValues?.delete(name);
+    };
+  }, [formValues, name, tags]);
+  return tags.map((tag) => <input key={tag} type="hidden" name={name} value={tag} disabled={disabled} />);
+}
+
 /** Free-form list of values. Enter, comma, blur or pasting a list adds tags. */
-export function TagInput({
-  value,
-  defaultValue = [],
-  onValueChange,
-  validate,
-  name,
-  placeholder,
-  disabled = false,
-  removeLabel = (tag) => `Remove ${tag}`,
-  label,
-  description,
-  error,
-  sx,
-  className,
-  style,
-  'aria-label': ariaLabel,
-}: TagInputProps) {
+export function TagInput(allProps: TagInputProps) {
+  const {
+    value,
+    defaultValue = [],
+    onValueChange,
+    validate,
+    name,
+    placeholder,
+    disabled = false,
+    removeLabel = (tag) => `Remove ${tag}`,
+    label,
+    description,
+    error,
+    sx,
+    className,
+    style,
+    'aria-label': ariaLabel,
+  } = allProps;
   const [internal, setInternal] = useState(defaultValue);
   const [draft, setDraft] = useState('');
   const [message, setMessage] = useState<string>();
@@ -120,7 +133,7 @@ export function TagInput({
   };
 
   return (
-    <FieldWrapper label={label} description={description} error={shownError}>
+    <FieldWrapper canFail={'error' in allProps || validate !== undefined} label={label} description={description} error={shownError}>
       <div
         role="presentation"
         data-disabled={disabled ? '' : undefined}
@@ -138,11 +151,11 @@ export function TagInput({
             <button type="button" disabled={disabled} aria-label={removeLabel(tag)} onClick={() => update(tags.filter((other) => other !== tag))} {...stylex.props(controlStyles.iconButton)}>
               <CloseIcon size={12} />
             </button>
-            {name && <input type="hidden" name={name} value={tag} disabled={disabled} />}
           </span>
         ))}
         <BaseField.Control
           aria-label={ariaLabel}
+          name={name}
           disabled={disabled}
           placeholder={tags.length === 0 ? placeholder : undefined}
           value={draft}
@@ -154,6 +167,16 @@ export function TagInput({
           onPaste={onPaste}
           onBlur={() => draft.trim() !== '' && commit(draft)}
           {...stylex.props(controlStyles.bare, controlStyles.placeholder, styles.input)}
+          // The input only holds the draft, so the tags are submitted under its name instead.
+          render={(props: ComponentProps<'input'>) => {
+            const { name: fieldName, ...control } = props;
+            return (
+              <>
+                <input {...control} />
+                {fieldName && <SubmittedTags name={fieldName} tags={tags} disabled={control.disabled} />}
+              </>
+            );
+          }}
         />
       </div>
     </FieldWrapper>

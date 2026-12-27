@@ -16,10 +16,11 @@ export type SensitiveInputProps = Omit<InputGroupInputProps, 'type' | 'size' | k
   };
 
 /** Masked input for passwords, tokens and keys, with a reveal button. */
-export function SensitiveInput({ size, label, description, error, disabled, showLabel = 'Show value', hideLabel = 'Hide value', sx, className, style, ...props }: SensitiveInputProps) {
+export function SensitiveInput(allProps: SensitiveInputProps) {
+  const { size, label, description, error, disabled, showLabel = 'Show value', hideLabel = 'Hide value', sx, className, style, ...props } = allProps;
   const [visible, setVisible] = useState(false);
   return (
-    <InputGroup size={size} disabled={disabled} label={label} description={description} error={error} sx={sx} className={className} style={style}>
+    <InputGroup size={size} disabled={disabled} label={label} description={description} {...('error' in allProps && { error })} sx={sx} className={className} style={style}>
       <InputGroupInput autoComplete="off" spellCheck={false} {...props} type={visible ? 'text' : 'password'} />
       <InputGroupButton shape="square" aria-label={visible ? hideLabel : showLabel} onClick={() => setVisible(!visible)} icon={visible ? <EyeOffIcon /> : <EyeIcon />} />
     </InputGroup>

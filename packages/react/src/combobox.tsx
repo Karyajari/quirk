@@ -2,7 +2,7 @@
 
 import { Combobox as BaseCombobox } from '@base-ui/react/combobox';
 import * as stylex from '@stylexjs/stylex';
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { FieldWrapper, type FieldTextProps } from './field.js';
 import { CheckIcon, ChevronsUpDownIcon, CloseIcon } from './icons.js';
 import { usePortalContainer } from './portal-container.js';
@@ -11,6 +11,8 @@ import { styleProps, type StyleProps, type Styled } from './style-props.js';
 import { colors, controls, radius, space, type } from './tokens.stylex.js';
 
 const SizeContext = createContext<ControlSize>('base');
+/** Lets the search field name the popup around it, which is a dialog then. */
+const PopupNameContext = createContext<((name: string | undefined) => void) | null>(null);
 
 const styles = stylex.create({
   group: { display: 'flex', alignItems: 'center', width: '100%', cursor: 'text' },
@@ -58,10 +60,11 @@ export type ComboboxProps<Value, Multiple extends boolean | undefined = false> =
   };
 
 /** Searchable select. Compose it with an input, trigger or chips, plus `ComboboxContent`. */
-export function Combobox<Value, Multiple extends boolean | undefined = false>({ size = 'base', label, description, error, ...props }: ComboboxProps<Value, Multiple>) {
+export function Combobox<Value, Multiple extends boolean | undefined = false>(allProps: ComboboxProps<Value, Multiple>) {
+  const { size = 'base', label, description, error, ...props } = allProps;
   return (
     <SizeContext value={size}>
-      <FieldWrapper label={label} description={description} error={error}>
+      <FieldWrapper canFail={'error' in allProps} label={label} description={description} error={error}>
         <BaseCombobox.Root {...props} />
       </FieldWrapper>
     </SizeContext>
@@ -143,10 +146,17 @@ export function ComboboxChips<Value>({ itemToLabel, removeLabel = (label) => `Re
 export type ComboboxContentProps = Styled<BaseCombobox.Popup.Props> & Pick<BaseCombobox.Positioner.Props, 'side' | 'align' | 'sideOffset' | 'anchor'>;
 
 export function ComboboxContent({ side, align = 'start', sideOffset = 4, anchor, sx, className, style, ...props }: ComboboxContentProps) {
+  const [searchName, setSearchName] = useState<string>();
   return (
     <BaseCombobox.Portal container={usePortalContainer()}>
       <BaseCombobox.Positioner side={side} align={align} sideOffset={sideOffset} anchor={anchor} {...stylex.props(popupStyles.positioner)}>
-        <BaseCombobox.Popup {...props} {...styleProps([popupStyles.surface, popupStyles.motion, popupStyles.list, sx], className, style)} />
+        <PopupNameContext value={setSearchName}>
+          <BaseCombobox.Popup
+            aria-label={props['aria-labelledby'] === undefined ? searchName : undefined}
+            {...props}
+            {...styleProps([popupStyles.surface, popupStyles.motion, popupStyles.list, sx], className, style)}
+          />
+        </PopupNameContext>
       </BaseCombobox.Positioner>
     </BaseCombobox.Portal>
   );
@@ -156,6 +166,12 @@ export type ComboboxSearchProps = Omit<Styled<BaseCombobox.Input.Props>, 'size'>
 
 /** Search input at the top of the content. Use with `ComboboxTrigger`. */
 export function ComboboxSearch({ sx, className, style, ...props }: ComboboxSearchProps) {
+  const name = props['aria-label'] ?? props.placeholder;
+  const setPopupName = useContext(PopupNameContext);
+  useEffect(() => {
+    setPopupName?.(name);
+    return () => setPopupName?.(undefined);
+  }, [name, setPopupName]);
   return <BaseCombobox.Input {...props} {...styleProps([controlStyles.bare, controlStyles.placeholder, styles.search, sx], className, style)} />;
 }
 

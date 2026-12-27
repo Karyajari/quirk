@@ -89,6 +89,8 @@ test('Combobox trigger opens a list with its own search field', async () => {
   await expect.element(trigger).toHaveTextContent('Pick a fruit');
   await trigger.click();
   await expect.element(screen.getByRole('combobox', { name: 'Search fruit' })).toHaveFocus();
+  await expect.element(screen.getByRole('dialog', { name: 'Search fruit' })).toBeVisible();
+  await expectAccessible(document.body, ['aria-hidden-focus']);
   await userEvent.keyboard('che');
   await screen.getByRole('option', { name: 'Cherry' }).click();
   await expect.element(trigger).toHaveTextContent('Cherry');

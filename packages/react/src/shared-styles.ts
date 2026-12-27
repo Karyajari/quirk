@@ -60,10 +60,10 @@ export const controlStyles = stylex.create({
     backgroundColor: colors['--quirk-control'],
     boxShadow: {
       default: `0 0 0 1px ${colors['--quirk-line']}`,
-      ':is([data-invalid])': `0 0 0 1px ${colors['--quirk-danger']}`,
+      ':is([data-invalid], :has([data-invalid]))': `0 0 0 1px ${colors['--quirk-danger']}`,
       ':focus-within': {
         default: `0 0 0 1.5px ${focusHalf}`,
-        ':is([data-invalid])': `0 0 0 1.5px ${dangerHalf}`,
+        ':is([data-invalid], :has([data-invalid]))': `0 0 0 1.5px ${dangerHalf}`,
       },
     },
     opacity: { default: 1, ':is([data-disabled])': 0.5 },

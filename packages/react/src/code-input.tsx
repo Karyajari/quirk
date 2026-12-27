@@ -155,24 +155,25 @@ export type CodeInputProps = Styled<Omit<ComponentProps<'textarea'>, 'value' | '
   };
 
 /** Text area for code. Needs the optional `shiki` package, loaded on first use. */
-export function CodeInput({
-  value,
-  defaultValue = '',
-  onValueChange,
-  language = 'text',
-  lineNumbers = false,
-  indent = '  ',
-  keyboardHint = 'Tab indents. To leave, press Escape and then Tab.',
-  rows = 3,
-  label,
-  description,
-  error,
-  sx,
-  className,
-  style,
-  'aria-describedby': describedBy,
-  ...props
-}: CodeInputProps) {
+export function CodeInput(allProps: CodeInputProps) {
+  const {
+    value,
+    defaultValue = '',
+    onValueChange,
+    language = 'text',
+    lineNumbers = false,
+    indent = '  ',
+    keyboardHint = 'Tab indents. To leave, press Escape and then Tab.',
+    rows = 3,
+    label,
+    description,
+    error,
+    sx,
+    className,
+    style,
+    'aria-describedby': describedBy,
+    ...props
+  } = allProps;
   const [text, setText] = useState(defaultValue);
   const [highlight, setHighlight] = useState<{ language: string; run: (code: string) => Line[] }>();
   const textarea = useRef<HTMLTextAreaElement>(null);
@@ -223,7 +224,7 @@ export function CodeInput({
   const lines = highlight?.language === language ? highlight.run(code) : undefined;
   const lineCount = code.split('\n').length;
   return (
-    <FieldWrapper label={label} description={description} error={error}>
+    <FieldWrapper canFail={'error' in allProps} label={label} description={description} error={error}>
       <div data-disabled={props.disabled ? '' : undefined} data-invalid={error ? '' : undefined} {...styleProps([controlStyles.surface, styles.root, lineNumbers && styles.numbered(String(lineCount).length), sx], className, style)}>
         {lineNumbers && (
           <pre aria-hidden="true" {...stylex.props(styles.layer, styles.numbers)}>
@@ -235,6 +236,9 @@ export function CodeInput({
         </pre>
         <BaseField.Control
           ref={textarea}
+          id={props.id}
+          name={props.name}
+          disabled={props.disabled}
           aria-describedby={[describedBy, isEditable && hintId].filter(Boolean).join(' ')}
           onValueChange={(next) => {
             setText(next);
