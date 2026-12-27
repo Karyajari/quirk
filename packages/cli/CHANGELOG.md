@@ -1,5 +1,11 @@
 # @quirk-ui/cli
 
+## 0.3.0
+
+### Patch Changes
+
+- ac7511b: When no StyleX compiler is found, `eject` links to the setup guide of Quirk UI. The StyleX guide for Vite leaves out settings that the library needs.
+
 ## 0.1.1
 
 ### Patch Changes
