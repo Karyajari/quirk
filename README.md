@@ -60,7 +60,7 @@ The look follows [Kumo](https://kumo-ui.com), Cloudflare's design system.
 | `packages/react` | The components, one file each in `src` |
 | `packages/cli` | The `quirk eject` command |
 | `apps/docs` | Documentation site, built with TanStack Start and Fumadocs: guides, examples and generated prop tables |
-| `fixtures` | Next.js and Vite apps that install the packed packages and compare ejected copies with the originals |
+| `fixtures` | Next.js and Vite apps that install the packed packages, compare ejected copies with the originals, and use every component in a browser |
 
 ## Develop
 
@@ -73,7 +73,7 @@ pnpm dev            # builds the packages, then starts the docs
 pnpm lint
 pnpm typecheck      # run pnpm build once before this
 pnpm test           # component tests in Chromium, CLI tests in Node
-pnpm test:fixtures  # packed packages in real apps
+pnpm test:fixtures  # packed packages in real apps, with the sanity check
 ```
 
 After you change a component, run `pnpm build` so the docs pick it up.
@@ -103,7 +103,9 @@ The address is set in `apps/docs/cloudflare.config.ts` and in the `deploy` scrip
 
 1. Run `pnpm changeset` in each pull request that changes a package.
 2. Merging to `main` opens a pull request with the version changes.
-3. Merging that one publishes to npm.
+3. Merging that one publishes to npm, but only if CI passes again on `main`.
+
+CI includes the sanity check in `fixtures/sanity.ts`. It installs the packed library in a Vite app and opens every docs example in the dev server: console errors, accessibility in light and dark, popups, and phone width. It also clicks through a small app and submits a form with every control. CI does this in Chromium, Firefox and WebKit. On your machine it is only Chromium, unless you set `SANITY_BROWSERS=chromium,firefox`. A new docs example is included automatically.
 
 Publishing uses `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers), so there is no npm token. npm removes a new trusted publisher if nothing is published through it within two days.
 

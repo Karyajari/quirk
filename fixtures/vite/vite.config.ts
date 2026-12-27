@@ -9,6 +9,8 @@ export default defineConfig({
   optimizeDeps: {
     // The plugin loads dependencies while it transforms a file, and Vite would hold them until that file is done.
     holdUntilCrawlEnd: false,
+    // One copy of Base UI. If the app imports parts of it, Vite would bundle those apart from the library's, and a Form would not see its fields.
+    exclude: ['@base-ui/react'],
     include: [
       '@quirk-ui/react > @base-ui/react > use-sync-external-store/shim',
       '@quirk-ui/react > @base-ui/react > use-sync-external-store/shim/with-selector',

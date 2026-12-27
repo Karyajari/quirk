@@ -5,12 +5,15 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { checkSanity } from './sanity.ts';
 
 const run = promisify(execFile);
 const root = path.resolve(import.meta.dirname, '..');
 // Outside the workspace globs, so installs resolve like a stranger's project.
 const temp = path.join(root, 'fixtures/.tmp');
-const { chromium } = createRequire(path.join(root, 'packages/react/package.json'))('playwright') as typeof import('../packages/react/node_modules/playwright');
+const playwright = createRequire(path.join(root, 'packages/react/package.json'))('playwright') as typeof import('../packages/react/node_modules/playwright');
+// CI lists all three. WebKit is the engine of Safari and needs system packages on Linux.
+const sanityBrowsers = (process.env.SANITY_BROWSERS ?? 'chromium').split(',') as ('chromium' | 'firefox' | 'webkit')[];
 
 async function sh(cwd: string, command: string, ...args: string[]) {
   try {
@@ -28,6 +31,7 @@ async function pack(name: 'react' | 'cli') {
 async function prepare(name: 'next' | 'vite') {
   const app = path.join(temp, name);
   cpSync(path.join(root, 'fixtures', name), app, { recursive: true });
+  if (name === 'vite') cpSync(path.join(root, 'apps/docs/src/examples'), path.join(app, 'src/examples'), { recursive: true });
   const manifest = JSON.parse(readFileSync(path.join(app, 'package.json'), 'utf8'));
   manifest.dependencies['@quirk-ui/react'] = `file:${temp}/react.tgz`;
   manifest.devDependencies['@quirk-ui/cli'] = `file:${temp}/cli.tgz`;
@@ -62,7 +66,7 @@ async function check(name: 'next' | 'vite', port: number) {
   const bin = path.join(app, 'node_modules', name, name === 'next' ? 'dist/bin/next' : 'bin/vite.js');
   const args = name === 'next' ? ['start', '-p', String(port)] : ['preview', '--port', String(port), '--strictPort', '--host', '127.0.0.1'];
   const server = spawn(process.execPath, [bin, ...args], { cwd: app, stdio: 'ignore' });
-  const browser = await chromium.launch();
+  const browser = await playwright.chromium.launch();
   try {
     const url = `http://127.0.0.1:${port}/`;
     await waitFor(url, server);
@@ -133,7 +137,7 @@ async function check(name: 'next' | 'vite', port: number) {
 // The dev server handles dependencies differently from a build, so a page can work in one and be blank in the other.
 async function checkDevServer(app: string, port: number) {
   const server = spawn(process.execPath, [path.join(app, 'node_modules/vite/bin/vite.js'), '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: app, stdio: 'ignore' });
-  const browser = await chromium.launch();
+  const browser = await playwright.chromium.launch();
   try {
     const url = `http://127.0.0.1:${port}/`;
     await waitFor(url, server);
@@ -151,6 +155,14 @@ async function checkDevServer(app: string, port: number) {
     }
     assert.deepEqual(errors, [], 'no console errors in the dev server');
     console.log('✓ vite dev server');
+    for (const name of sanityBrowsers) {
+      const sanityBrowser = await playwright[name].launch();
+      try {
+        console.log(`✓ sanity check of ${await checkSanity(sanityBrowser, `${url}sanity.html`)} pages in ${name}`);
+      } finally {
+        await sanityBrowser.close();
+      }
+    }
   } finally {
     await browser.close();
     server.kill();

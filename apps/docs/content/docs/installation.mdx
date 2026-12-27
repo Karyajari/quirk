@@ -126,6 +126,7 @@ export default defineConfig({
   plugins: [stylex.vite({ useCSSLayers: { before: ['quirk'] } }), react()],
   optimizeDeps: {
     holdUntilCrawlEnd: false,
+    exclude: ['@base-ui/react'],
     include: [
       '@quirk-ui/react > @base-ui/react > use-sync-external-store/shim',
       '@quirk-ui/react > @base-ui/react > use-sync-external-store/shim/with-selector',
@@ -137,6 +138,7 @@ export default defineConfig({
 Only the dev server needs `optimizeDeps`, because of how the StyleX plugin works with Vite:
 
 - `include` lists CommonJS files that the library depends on. The plugin stops Vite from pre-bundling the library, and without the list the page stays blank. If you use the [rich text editor](/docs/components/rich-text-editor), add `'@tiptap/react'` and `'@tiptap/starter-kit'` to it.
+- `exclude` keeps one copy of Base UI. Without it, a `Form` ignores its controls as soon as your app imports Base UI itself, which [ejected](/docs/cli) components do.
 - `holdUntilCrawlEnd` prevents a page that never finishes loading when you open it while the server starts.
 
 The plugin adds its styles to a CSS file of your app, so import at least one, for example `src/app.css`.
