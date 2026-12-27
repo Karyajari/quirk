@@ -88,12 +88,16 @@ A React context that two files share belongs in a `.ts` file. The CLI only copie
 
 ## Deploy the docs
 
+Cloudflare Workers Builds deploys every push to `main` to [quirk.karyajari.id](https://quirk.karyajari.id) as static files. The Worker `quirk-docs` is connected to this repository, builds from the root folder with `pnpm run build`, and deploys with `pnpm --filter docs run deploy`.
+
+To deploy by hand, run `pnpm --filter docs exec cf auth login` once, then:
+
 ```bash
 pnpm build
 pnpm --filter docs run deploy
 ```
 
-This builds the site as static files and uploads them to Cloudflare Workers at [quirk.karyajari.id](https://quirk.karyajari.id). Run `pnpm --filter docs exec cf auth login` once before it. The address is set in `apps/docs/cloudflare.config.ts` and in the `deploy` script, because link previews need absolute URLs.
+The address is set in `apps/docs/cloudflare.config.ts` and in the `deploy` script, because link previews need absolute URLs.
 
 ## Release
 
