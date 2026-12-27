@@ -35,26 +35,27 @@ export type SelectProps<Value, Multiple extends boolean | undefined = false> = O
     'aria-labelledby'?: string;
   };
 
-export function Select<Value, Multiple extends boolean | undefined = false>({
-  items,
-  children,
-  placeholder,
-  size = 'base',
-  side = 'bottom',
-  align = 'start',
-  label,
-  description,
-  error,
-  sx,
-  className,
-  style,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledby,
-  ...props
-}: SelectProps<Value, Multiple>) {
+export function Select<Value, Multiple extends boolean | undefined = false>(allProps: SelectProps<Value, Multiple>) {
+  const {
+    items,
+    children,
+    placeholder,
+    size = 'base',
+    side = 'bottom',
+    align = 'start',
+    label,
+    description,
+    error,
+    sx,
+    className,
+    style,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledby,
+    ...props
+  } = allProps;
   const container = usePortalContainer();
   return (
-    <FieldWrapper description={description} error={error}>
+    <FieldWrapper canFail={'error' in allProps} hasOwnLabel={label != null} description={description} error={error}>
       <BaseSelect.Root {...props} items={items}>
         <div {...stylex.props(styles.field)}>
           {label != null && <BaseSelect.Label {...stylex.props(textStyles.label)}>{label}</BaseSelect.Label>}

@@ -21,10 +21,14 @@ export type TextareaProps = Styled<ComponentProps<'textarea'>> &
     onValueChange?: (value: string) => void;
   };
 
-export function Textarea({ size = 'base', rows = 3, autosize = false, label, description, error, onValueChange, sx, className, style, ...props }: TextareaProps) {
+export function Textarea(allProps: TextareaProps) {
+  const { size = 'base', rows = 3, autosize = false, label, description, error, onValueChange, sx, className, style, ...props } = allProps;
   return (
-    <FieldWrapper label={label} description={description} error={error}>
+    <FieldWrapper canFail={'error' in allProps} label={label} description={description} error={error}>
       <BaseField.Control
+        id={props.id}
+        name={props.name}
+        disabled={props.disabled}
         onValueChange={onValueChange}
         render={
           <textarea

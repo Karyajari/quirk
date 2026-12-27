@@ -26,9 +26,10 @@ export type InputGroupProps = Styled<ComponentProps<'div'>> &
   };
 
 /** One bordered control made of an input plus text, icons or buttons. */
-export function InputGroup({ size = 'base', disabled = false, label, description, error, sx, className, style, ...props }: InputGroupProps) {
+export function InputGroup(allProps: InputGroupProps) {
+  const { size = 'base', disabled = false, label, description, error, sx, className, style, ...props } = allProps;
   return (
-    <FieldWrapper label={label} description={description} error={error}>
+    <FieldWrapper canFail={'error' in allProps} label={label} description={description} error={error}>
       <GroupContext value={{ size, disabled }}>
         <div
           role="group"

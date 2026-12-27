@@ -332,12 +332,13 @@ function Surface({ html, onHtmlChange, control, field, isInvalid, value, default
 }
 
 /** Formatted text as HTML. Needs the optional `@tiptap/react`, `@tiptap/pm` and `@tiptap/starter-kit` packages. */
-export function RichTextEditor({ onValueChange, name, required, label, description, error, ...props }: RichTextEditorProps) {
+export function RichTextEditor(allProps: RichTextEditorProps) {
+  const { onValueChange, name, required, label, description, error, ...props } = allProps;
   const [internal, setInternal] = useState(props.defaultValue ?? '');
   const field = useRef<HTMLInputElement>(null);
   const html = props.value ?? internal;
   return (
-    <FieldWrapper label={label} description={description} error={error}>
+    <FieldWrapper canFail={'error' in allProps} label={label} description={description} error={error}>
       <BaseField.Control
         ref={field}
         name={name}

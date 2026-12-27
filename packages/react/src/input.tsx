@@ -13,9 +13,10 @@ export type InputProps = Omit<Styled<BaseInput.Props>, 'size'> &
     size?: ControlSize;
   };
 
-export function Input({ size = 'base', label, description, error, sx, className, style, ...props }: InputProps) {
+export function Input(allProps: InputProps) {
+  const { size = 'base', label, description, error, sx, className, style, ...props } = allProps;
   return (
-    <FieldWrapper label={label} description={description} error={error}>
+    <FieldWrapper canFail={'error' in allProps} label={label} description={description} error={error}>
       <BaseInput
         {...props}
         {...styleProps([controlStyles.surface, controlStyles.placeholder, controlSizes[size], styles.root, sx], className, style)}

@@ -110,13 +110,8 @@ export function RadioGroup<Value = string>({ legend, description, error, orienta
       >
         <Fieldset.Legend {...stylex.props(textStyles.label)}>{legend}</Fieldset.Legend>
         <div {...stylex.props(appearance === 'segmented' ? styles.segments : [choiceStyles.items, choiceStyles[orientation]])}>{children}</div>
-        {error ? (
-          <BaseField.Error match {...stylex.props(textStyles.error)}>
-            {error}
-          </BaseField.Error>
-        ) : (
-          description != null && <BaseField.Description {...stylex.props(textStyles.description)}>{description}</BaseField.Description>
-        )}
+        <BaseField.Error {...(error && { match: true, children: error })} {...stylex.props(textStyles.error)} />
+        {description != null && !error && <BaseField.Description {...stylex.props(textStyles.description)}>{description}</BaseField.Description>}
       </BaseField.Root>
     </AppearanceContext>
   );

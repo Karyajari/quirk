@@ -3,6 +3,7 @@
 import { Slider as BaseSlider } from '@base-ui/react/slider';
 import * as stylex from '@stylexjs/stylex';
 import type { ReactNode } from 'react';
+import { FieldWrapper } from './field.js';
 import { styleProps, type Styled } from './style-props.js';
 import { colors, radius, shadow, space, type } from './tokens.stylex.js';
 import { textStyles } from './shared-styles.js';
@@ -46,23 +47,25 @@ export function Slider<Value extends number | readonly number[]>({ label, size =
   const value = props.value ?? props.defaultValue;
   const thumbs = Array.isArray(value) ? value.length : 1;
   return (
-    <BaseSlider.Root thumbAlignment="edge" {...props} {...styleProps([styles.root, sx], className, style)}>
-      <div {...stylex.props(styles.header)}>
-        {label != null && <BaseSlider.Label {...stylex.props(textStyles.label)}>{label}</BaseSlider.Label>}
-        <BaseSlider.Value {...stylex.props(styles.value)} />
-      </div>
-      <div {...stylex.props(styles.frame, sizes[size])}>
-        <BaseSlider.Control {...stylex.props(styles.control)}>
-          <BaseSlider.Track {...stylex.props(styles.track)}>
-            <BaseSlider.Indicator {...stylex.props(styles.indicator)} />
-            {Array.from({ length: thumbs }, (_, index) => (
-              <BaseSlider.Thumb key={index} index={index} getAriaLabel={getThumbLabel} {...stylex.props(styles.thumb)}>
-                <span {...stylex.props(styles.grip)} />
-              </BaseSlider.Thumb>
-            ))}
-          </BaseSlider.Track>
-        </BaseSlider.Control>
-      </div>
-    </BaseSlider.Root>
+    <FieldWrapper>
+      <BaseSlider.Root thumbAlignment="edge" {...props} {...styleProps([styles.root, sx], className, style)}>
+        <div {...stylex.props(styles.header)}>
+          {label != null && <BaseSlider.Label {...stylex.props(textStyles.label)}>{label}</BaseSlider.Label>}
+          <BaseSlider.Value {...stylex.props(styles.value)} />
+        </div>
+        <div {...stylex.props(styles.frame, sizes[size])}>
+          <BaseSlider.Control {...stylex.props(styles.control)}>
+            <BaseSlider.Track {...stylex.props(styles.track)}>
+              <BaseSlider.Indicator {...stylex.props(styles.indicator)} />
+              {Array.from({ length: thumbs }, (_, index) => (
+                <BaseSlider.Thumb key={index} index={index} getAriaLabel={getThumbLabel} {...stylex.props(styles.thumb)}>
+                  <span {...stylex.props(styles.grip)} />
+                </BaseSlider.Thumb>
+              ))}
+            </BaseSlider.Track>
+          </BaseSlider.Control>
+        </div>
+      </BaseSlider.Root>
+    </FieldWrapper>
   );
 }

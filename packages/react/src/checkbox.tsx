@@ -6,6 +6,7 @@ import { Field as BaseField } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
 import * as stylex from '@stylexjs/stylex';
 import { createContext, useContext, useId, type ReactNode } from 'react';
+import { FieldWrapper } from './field.js';
 import { CheckIcon, MinusIcon } from './icons.js';
 import { choiceStyles, textStyles } from './shared-styles.js';
 import { styleProps, type StyleProps, type Styled } from './style-props.js';
@@ -42,7 +43,7 @@ export function Checkbox({ label, description, appearance, sx, className, style,
       />
     </BaseCheckbox.Root>
   );
-  if (!hasText) return control;
+  if (!hasText) return inherited === null ? <FieldWrapper>{control}</FieldWrapper> : control;
   // In a group each checkbox is one item of the group's field. Alone, it is its own field.
   const Item = inherited === null ? BaseField.Root : BaseField.Item;
   return (
@@ -55,6 +56,7 @@ export function Checkbox({ label, description, appearance, sx, className, style,
             {description}
           </BaseField.Description>
         )}
+        {inherited === null && <BaseField.Error render={<span />} {...stylex.props(textStyles.error)} />}
       </span>
     </Item>
   );
@@ -81,13 +83,8 @@ export function CheckboxGroup({ legend, description, error, name, orientation = 
       >
         <Fieldset.Legend {...stylex.props(textStyles.label)}>{legend}</Fieldset.Legend>
         <div {...stylex.props(choiceStyles.items, choiceStyles[orientation])}>{children}</div>
-        {error ? (
-          <BaseField.Error match {...stylex.props(textStyles.error)}>
-            {error}
-          </BaseField.Error>
-        ) : (
-          description != null && <BaseField.Description {...stylex.props(textStyles.description)}>{description}</BaseField.Description>
-        )}
+        <BaseField.Error {...(error && { match: true, children: error })} {...stylex.props(textStyles.error)} />
+        {description != null && !error && <BaseField.Description {...stylex.props(textStyles.description)}>{description}</BaseField.Description>}
       </BaseField.Root>
     </AppearanceContext>
   );

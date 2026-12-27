@@ -1,0 +1,5 @@
+{
+  // The module settings that create-vite uses for this file. They find type errors that "Bundler" does not.
+  "compilerOptions": { "target": "ES2023", "lib": ["ES2023"], "types": [], "module": "nodenext", "strict": true, "noEmit": true, "skipLibCheck": true },
+  "include": ["vite.config.ts"]
+}

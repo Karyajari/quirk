@@ -4,7 +4,8 @@ import { Field as BaseField } from '@base-ui/react/field';
 import { Switch as BaseSwitch } from '@base-ui/react/switch';
 import * as stylex from '@stylexjs/stylex';
 import { useId, type ReactNode } from 'react';
-import { choiceStyles } from './shared-styles.js';
+import { FieldWrapper } from './field.js';
+import { choiceStyles, textStyles } from './shared-styles.js';
 import { styleProps, type Styled } from './style-props.js';
 import { colors, motion, radius } from './tokens.stylex.js';
 
@@ -66,7 +67,7 @@ export function Switch({ label, description, size = 'base', variant = 'brand', s
       <BaseSwitch.Thumb {...stylex.props(styles.thumb, thumbs[size])} />
     </BaseSwitch.Root>
   );
-  if (!hasText) return control;
+  if (!hasText) return <FieldWrapper>{control}</FieldWrapper>;
   return (
     <BaseField.Root render={<BaseField.Label />} {...styleProps([choiceStyles.row, sx], className, style)}>
       {control}
@@ -77,6 +78,7 @@ export function Switch({ label, description, size = 'base', variant = 'brand', s
             {description}
           </BaseField.Description>
         )}
+        <BaseField.Error render={<span />} {...stylex.props(textStyles.error)} />
       </span>
     </BaseField.Root>
   );

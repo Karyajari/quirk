@@ -25,6 +25,15 @@ export function Save() {
 }
 ```
 
+The library leaves the page itself to you. Set its font and background, or you get the browser's defaults:
+
+```css title="app/globals.css or src/app.css"
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--quirk-canvas);
+}
+```
+
 You can also import from `@quirk-ui/react`. The chart, code block, code input and rich text editor are the exceptions: they need extra packages, so they only have their own paths.
 
 ## Set the browser targets
@@ -109,14 +118,26 @@ npm install -D @stylexjs/unplugin
 ```
 
 ```ts title="vite.config.ts"
-import stylex from '@stylexjs/unplugin';
+import { unplugin as stylex } from '@stylexjs/unplugin';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [stylex.vite({ useCSSLayers: { before: ['quirk'] } }), react()],
+  optimizeDeps: {
+    holdUntilCrawlEnd: false,
+    include: [
+      '@quirk-ui/react > @base-ui/react > use-sync-external-store/shim',
+      '@quirk-ui/react > @base-ui/react > use-sync-external-store/shim/with-selector',
+    ],
+  },
 });
 ```
+
+Only the dev server needs `optimizeDeps`, because of how the StyleX plugin works with Vite:
+
+- `include` lists CommonJS files that the library depends on. The plugin stops Vite from pre-bundling the library, and without the list the page stays blank. If you use the [rich text editor](/docs/components/rich-text-editor), add `'@tiptap/react'` and `'@tiptap/starter-kit'` to it.
+- `holdUntilCrawlEnd` prevents a page that never finishes loading when you open it while the server starts.
 
 The plugin adds its styles to a CSS file of your app, so import at least one, for example `src/app.css`.
 

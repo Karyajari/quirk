@@ -24,10 +24,11 @@ export function Autocomplete<const Groups extends readonly ItemGroup[]>(
   props: Omit<AutocompleteProps<Groups[number]['items'][number]>, 'items'> & { items: Groups },
 ): ReactNode;
 export function Autocomplete<Item>(props: Omit<AutocompleteProps<Item>, 'items'> & { items?: readonly Item[] }): ReactNode;
-export function Autocomplete({ size = 'base', label, description, error, items, ...props }: AutocompleteProps<unknown>) {
+export function Autocomplete(allProps: AutocompleteProps<unknown>) {
+  const { size = 'base', label, description, error, items, ...props } = allProps;
   return (
     <SizeContext value={size}>
-      <FieldWrapper label={label} description={description} error={error}>
+      <FieldWrapper canFail={'error' in allProps} label={label} description={description} error={error}>
         <BaseAutocomplete.Root {...props} items={items as readonly unknown[] | undefined} />
       </FieldWrapper>
     </SizeContext>
