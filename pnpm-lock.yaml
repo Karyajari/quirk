@@ -309,6 +309,9 @@ importers:
       '@stylexjs/stylex':
         specifier: ^0.19.2
         version: 0.19.2
+      '@stylexjs/unplugin':
+        specifier: ^0.19.2
+        version: 0.19.2(supports-color@10.2.2)(unplugin@2.3.11)
       '@tiptap/pm':
         specifier: ^3.35.3
         version: 3.35.3

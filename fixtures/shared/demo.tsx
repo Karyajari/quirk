@@ -9,6 +9,7 @@ const greenTheme = stylex.createTheme(colors, { '--quirk-brand': 'rgb(0, 128, 0)
 const styles = stylex.create({
   wide: { paddingInline: 40 },
   // The same declarations the library uses at rest. They must not outrank its state styles.
+  modes: { color: 'light-dark(rgb(1, 1, 1), rgb(2, 2, 2))' },
   collide: { opacity: 1, cursor: 'pointer', backgroundColor: colors['--quirk-base'] },
 });
 
@@ -29,7 +30,7 @@ export function Demo() {
         <Button id="css-var" variant="primary">Save</Button>
       </div>
       <div data-mode="dark">
-        <Button id="dark">Save</Button>
+        <Button id="dark" sx={styles.modes}>Save</Button>
       </div>
       <Gallery />
     </main>

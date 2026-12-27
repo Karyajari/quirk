@@ -6,7 +6,8 @@ import { defineConfig } from 'vitest/config';
 // Vite reloads the page, which fails the run, when it first meets a dependency during a test.
 const dependencies = new Set(
   readdirSync('dist')
-    .filter((file) => file.endsWith('.js'))
+    // vite.js runs in Node, not in the browser.
+    .filter((file) => file.endsWith('.js') && file !== 'vite.js')
     .flatMap((file) => [...readFileSync(`dist/${file}`, 'utf8').matchAll(/(?:from|import)[ (]*["']([^."'][^"']*)["']/g)].map((match) => match[1]!)),
 );
 

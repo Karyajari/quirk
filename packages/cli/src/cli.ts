@@ -36,9 +36,7 @@ function main() {
   }
   if (result.needsStyleX) {
     console.log(
-      '\nNo StyleX compiler found. Ejected files have no styles until you add one:\n' +
-        '  Vite     @stylexjs/unplugin        https://stylexjs.com/docs/learn/installation/vite\n' +
-        '  Next.js  @stylexjs/postcss-plugin  https://stylexjs.com/docs/learn/installation/nextjs',
+      '\nNo StyleX compiler found. Ejected files have no styles until you set one up:\n  https://quirk.karyajari.id/docs/installation#optional-setup',
     );
   }
 }

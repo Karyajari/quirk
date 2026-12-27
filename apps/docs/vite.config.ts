@@ -1,4 +1,4 @@
-import stylex from '@stylexjs/unplugin';
+import { quirk } from '@quirk-ui/react/vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import react from '@vitejs/plugin-react';
 import { fumadocsMdx } from 'fumadocs-mdx/vite';
@@ -10,11 +10,9 @@ export default defineConfig({
   resolve: { alias: { '@': `${import.meta.dirname}/src` } },
   // Has a native part that cannot be bundled.
   ssr: { external: ['takumi-js'] },
-  // Keeps native light-dark(), which nested data-mode regions need.
-  build: { cssTarget: ['chrome123', 'edge123', 'firefox120', 'safari17.5'] },
   plugins: [
     fumadocsMdx(),
-    stylex.vite({ useCSSLayers: { before: ['quirk'] } }),
+    quirk(),
     // scripts/static-files.ts writes the text files.
     tanstackStart({ prerender: { enabled: true, filter: ({ path }) => !/\.(md|txt)$/.test(path) } }),
     react(),

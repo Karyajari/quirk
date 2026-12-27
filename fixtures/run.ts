@@ -110,6 +110,9 @@ async function check(name: 'next' | 'vite', port: number) {
     const light = (await css('npm-secondary')).background;
     // Nested regions need native light-dark(). Both fixtures set the browser targets that keep it.
     assert.notEqual((await css('dark')).background, light, 'data-mode switches colors in a nested region');
+    assert.equal((await css('dark')).color, 'rgb(2, 2, 2)', 'data-mode switches the light-dark() of app styles in a nested region');
+
+    if (name === 'vite') assert.equal((await css('alias')).color, 'rgb(3, 3, 3)', 'the plugin passes options to StyleX');
 
     for (const id of ['npm-secondary', 'ejected-secondary']) {
       const before = (await css(id)).background;

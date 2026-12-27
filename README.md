@@ -39,7 +39,7 @@ import { Button } from '@quirk-ui/react/button';
 export const Save = () => <Button variant="primary">Save</Button>;
 ```
 
-[The installation guide](https://quirk.karyajari.id/docs/installation) covers the browser targets and the StyleX setup for Next.js and Vite.
+That is all you need to use the components. To write your own StyleX styles, copy component source or show a dark area on a light page, follow the [optional setup](https://quirk.karyajari.id/docs/installation#optional-setup). In Vite it is one plugin.
 
 ## Make it yours
 
