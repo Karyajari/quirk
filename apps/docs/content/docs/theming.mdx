@@ -21,7 +21,7 @@ Plain CSS is enough:
 
 ## Type-safe themes
 
-With [StyleX set up](/docs/installation#add-stylex), `createTheme` checks the token names:
+With [StyleX set up](/docs/installation#optional-setup), `createTheme` checks the token names:
 
 ```tsx
 import { Button } from '@quirk-ui/react/button';
@@ -63,7 +63,7 @@ With `next-themes`, set `attribute="data-mode"`.
 
 A theme or `data-mode` also works on a nested element. Dialogs, menus and other popups render at the end of the page, outside that element. Wrap the region in [`PortalProvider`](/docs/components/portal) so they keep its look.
 
-A nested `data-mode` needs the [browser targets](/docs/installation#set-the-browser-targets) from the install guide.
+A nested `data-mode` needs the [browser targets](/docs/installation#optional-setup) from the installation guide.
 
 ## Style one component
 

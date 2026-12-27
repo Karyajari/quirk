@@ -39,7 +39,7 @@ import { Button } from '@quirk-ui/react/button';
 export const Save = () => <Button variant="primary">Save</Button>;
 ```
 
-[The installation guide](https://quirk.karyajari.id/docs/installation) covers the browser targets and the StyleX setup for Next.js and Vite.
+That is all you need to use the components. To write your own StyleX styles, copy component source or show a dark area on a light page, follow the [optional setup](https://quirk.karyajari.id/docs/installation#optional-setup). In Vite it is one plugin.
 
 ## Make it yours
 
@@ -104,6 +104,8 @@ The address is set in `apps/docs/cloudflare.config.ts` and in the `deploy` scrip
 1. Run `pnpm changeset` in each pull request that changes a package.
 2. Merging to `main` opens a pull request with the version changes.
 3. Merging that one publishes to npm, but only if CI passes again on `main`.
+
+Both packages always have the same version. A change to one of them releases both.
 
 CI includes the sanity check in `fixtures/sanity.ts`. It installs the packed library in a Vite app and opens every docs example in the dev server: console errors, accessibility in light and dark, popups, and phone width. It also clicks through a small app and submits a form with every control. CI does this in Chromium, Firefox and WebKit. On your machine it is only Chromium, unless you set `SANITY_BROWSERS=chromium,firefox`. A new docs example is included automatically.
 

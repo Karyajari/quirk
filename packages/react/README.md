@@ -28,7 +28,7 @@ import { Button } from '@quirk-ui/react/button';
 export const Save = () => <Button variant="primary">Save</Button>;
 ```
 
-The [installation guide](https://quirk.karyajari.id/docs/installation) covers the browser targets and the StyleX setup for Next.js and Vite.
+That is all you need to use the components. To write your own StyleX styles, copy component source or show a dark area on a light page, follow the [optional setup](https://quirk.karyajari.id/docs/installation#optional-setup). In Vite it is one plugin.
 
 `@quirk-ui/react/chart` also needs `echarts`, and `@quirk-ui/react/code-block` and `@quirk-ui/react/code-input` need `shiki`. `@quirk-ui/react/rich-text-editor` needs `@tiptap/react`, `@tiptap/pm` and `@tiptap/starter-kit`.
 
