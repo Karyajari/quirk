@@ -6,6 +6,7 @@ import { colors, space, type } from '@quirk-ui/react/tokens.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { createFileRoute } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
+import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions';
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { codeToHtml } from 'shiki';
 import { HueDial } from '@/components/hue-dial';
@@ -86,7 +87,7 @@ const samples = {
 
 type SampleName = keyof typeof samples;
 
-const getHome = createServerFn().handler(async () => {
+const getHome = createServerFn().middleware([staticFunctionMiddleware]).handler(async () => {
   const highlighted = await Promise.all(
     Object.entries(samples).map(async ([name, { code, language }]) => [
       name,

@@ -3,6 +3,7 @@ import { colors, space, type } from '@quirk-ui/react/tokens.stylex';
 import * as stylex from '@stylexjs/stylex';
 import { createFileRoute } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
+import { staticFunctionMiddleware } from '@tanstack/start-static-server-functions';
 import { useEffect, useRef, type ComponentType, type MouseEvent } from 'react';
 import { PageLink } from '@/components/page-link';
 import { Preview } from '@/components/preview';
@@ -37,6 +38,7 @@ const styles = stylex.create({
 
 const getItems = createServerFn()
   .validator((names: string[]) => names)
+  .middleware([staticFunctionMiddleware])
   .handler(({ data }) =>
     galleryItems(
       navigationSections(source.getPageTree().children).flatMap(({ label, groups }) => (label === 'Components' ? groups : [])),
