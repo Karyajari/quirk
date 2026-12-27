@@ -1,5 +1,5 @@
 ---
-'@quirk-ui/react': patch
+'@quirk-ui/react': minor
 ---
 
 Fix controls in `Form`:
