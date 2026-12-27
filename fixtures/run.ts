@@ -123,6 +123,34 @@ async function check(name: 'next' | 'vite', port: number) {
     assert.notEqual((await css('npm-secondary')).background, light, 'data-mode switches colors on the root');
     assert.deepEqual(errors, [], 'no console errors');
     console.log(`✓ ${name}`);
+    return app;
+  } finally {
+    await browser.close();
+    server.kill();
+  }
+}
+
+// The dev server handles dependencies differently from a build, so a page can work in one and be blank in the other.
+async function checkDevServer(app: string, port: number) {
+  const server = spawn(process.execPath, [path.join(app, 'node_modules/vite/bin/vite.js'), '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: app, stdio: 'ignore' });
+  const browser = await chromium.launch();
+  try {
+    const url = `http://127.0.0.1:${port}/`;
+    await waitFor(url, server);
+    const page = await browser.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+    await page.goto(url);
+    // A module that fails to load leaves the page blank, so report its error instead of the timeout.
+    await page.locator('#npm').waitFor({ timeout: 15_000 }).catch((error: Error) => assert.fail(`the page is blank in the dev server: ${errors.join('\n') || error.message}`));
+    assert.equal(await page.locator('#npm').evaluate((element) => getComputedStyle(element).height), '36px', 'library styles are applied in the dev server');
+    for (const name of ['', '/chart', '/code-block', '/code-input', '/rich-text-editor']) {
+      const error = await page.evaluate((id) => import(id).then(() => null, String), `/@id/@quirk-ui/react${name}`);
+      assert.equal(error, null, `@quirk-ui/react${name} loads in the dev server`);
+    }
+    assert.deepEqual(errors, [], 'no console errors in the dev server');
+    console.log('✓ vite dev server');
   } finally {
     await browser.close();
     server.kill();
@@ -132,7 +160,7 @@ async function check(name: 'next' | 'vite', port: number) {
 rmSync(temp, { recursive: true, force: true });
 mkdirSync(temp, { recursive: true });
 await Promise.all([pack('react'), pack('cli')]);
-const results = await Promise.allSettled([check('next', 4311), check('vite', 4312)]);
+const results = await Promise.allSettled([check('next', 4311), check('vite', 4312).then((app) => checkDevServer(app, 4313))]);
 const failures = results.filter((result) => result.status === 'rejected');
 for (const failure of failures) console.error(failure.reason);
 process.exitCode = failures.length > 0 ? 1 : 0;

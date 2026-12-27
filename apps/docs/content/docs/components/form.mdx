@@ -5,6 +5,10 @@ description: Validates its fields and shows messages next to them.
 
 <Preview name="form" />
 
+Give each control a `name`. `onFormSubmit` receives the values by name, and `errors` shows server errors by the same names.
+
+To put a label or message around a control yourself, use [`Field`](/docs/components/field) and not `Field.Root` from Base UI. The controls do not recognise that one, and add a second field inside it.
+
 ## Accessibility
 
 A failed submit moves focus to the first invalid field. Messages come from the browser, in its language. Pass server errors by field name through `errors`.
