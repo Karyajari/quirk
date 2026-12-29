@@ -25,7 +25,7 @@ export const navIcons: Record<string, ReactNode> = {
       <rect x="9.500" y="8" width="4.500" height="5.500" rx="1.250" />
     </>,
   ),
-  'PDF documents': icon(<path d="M9 2H5a1.500 1.500 0 0 0-1.500 1.500v9A1.500 1.500 0 0 0 5 14h6a1.500 1.500 0 0 0 1.500-1.500v-7L9 2Zm0 0v3.500h3.500M6 8.500h4M6 11h2.500" />),
+  'Agent skills': icon(<path d="M8 2.250 9.500 6.500 13.750 8 9.500 9.500 8 13.750 6.500 9.500 2.250 8 6.500 6.500 8 2.250Z" />),
   Actions: icon(<path d="m3 3 4 10.500 1.750-4.750L13.500 7 3 3Z" />),
   Forms: icon(
     <>

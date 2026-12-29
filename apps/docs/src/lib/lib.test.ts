@@ -33,6 +33,13 @@ test('a folder is a navigation section and its separators start groups', () => {
   ]);
 });
 
+test('a folder without separators is a group between the top pages', () => {
+  const page = (name: string) => ({ type: 'page' as const, name, url: `/${name}` });
+  assert.deepEqual(navigationSections([page('a'), { type: 'folder', name: 'Skills', children: [page('b')] }, page('c')]), [
+    { groups: [{ pages: [{ title: 'a', url: '/a' }] }, { label: 'Skills', pages: [{ title: 'b', url: '/b' }] }, { pages: [{ title: 'c', url: '/c' }] }] },
+  ]);
+});
+
 test('every brand hue keeps text readable', () => {
   const luminance = (hex: string) => {
     const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16) / 255).map((channel) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4));
