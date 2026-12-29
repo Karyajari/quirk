@@ -1,0 +1,42 @@
+---
+title: PDF documents
+description: A skill that lets your coding agent make PDF documents in Quirk's style.
+---
+
+An agent skill is a folder of instructions and files that a coding agent, such as Claude Code, Codex or Cursor, reads when a task needs it. `quirk-pdf` makes reports, proposals, specs and other documents that look like Quirk.
+
+## Install
+
+```npm
+npx skills add Karyajari/quirk
+```
+
+You can also copy the [`quirk-pdf` folder](https://github.com/Karyajari/quirk/tree/main/skills/quirk-pdf) into the skills folder of your agent. Your project does not need to use Quirk UI.
+
+## Ask for a document
+
+Say what the document is about, who reads it and what it must contain:
+
+```text
+Make a PDF report for the team lead
+about last month's incidents.
+Include a timeline, the causes
+and what we should fix first.
+```
+
+The agent reads your sources and writes the document. It can use cards, tables, status badges, banners, diagrams and charts. You get the PDF and the HTML file it was made from. Keep the HTML file, so you can ask for changes later.
+
+Agents make mistakes, so check the facts before you share the document.
+
+## How the PDF is made
+
+| Your computer has | What happens |
+| --- | --- |
+| Node 20.11 and Chrome, Edge or Chromium 131, or newer | The agent makes the PDF and checks the layout, for example for text that is cut off |
+| Anything else | The document opens in your browser, and you press **Save as PDF** |
+
+In the browser, turn off "Headers and footers" in the print window and look through the preview first, because the layout is not checked. Chrome and Edge give the best result. Firefox leaves out the page numbers.
+
+## Change the look
+
+Ask for your own logo, brand colour or paper size, for example "use our logo, `#6d28d9` as the brand colour and US Letter". The styles use the same [tokens](/docs/theming) as the components.

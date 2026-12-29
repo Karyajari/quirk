@@ -115,7 +115,7 @@ export function DocsSidebar({ sections }: { sections: NavigationSection[] }) {
             <SidebarGroup key={label ?? ''} label={label}>
               <SidebarMenu>
                 {groups.map((group) => (
-                  <Group key={group.label ?? ''} {...group} />
+                  <Group key={group.label ?? group.pages[0]!.url} {...group} />
                 ))}
               </SidebarMenu>
             </SidebarGroup>
