@@ -5,7 +5,7 @@ description: Creates polished PDF reports and documents from scratch in the Quir
 
 # Quirk PDF
 
-You write the content as HTML. `render.mjs` adds the Quirk styles, fonts and icons, prints it with Chrome and checks the layout. `<skill>` below is the folder of this file.
+You write the content as HTML. `render.mjs` adds the Quirk styles, fonts and icons, prints it with Chrome and checks the layout. Without Node or Chrome, the user saves the PDF from their own browser. `<skill>` below is the folder of this file.
 
 ## Steps
 
@@ -18,6 +18,8 @@ You write the content as HTML. `render.mjs` adds the Quirk styles, fonts and ico
    node <skill>/render.mjs <name>.html
    ```
 
+   If it cannot run, because there is no Node 20.11 or newer or no Chrome, install nothing and follow [Without Node or Chrome](#without-node-or-chrome) instead of steps 4 to 7.
+
    This writes `<name>.pdf` and lists layout problems. Fix each one in the HTML and print again. Done when it says `The layout check found no problems.`
 5. **Look at every page as an image.** The check does not see everything. If you cannot open a PDF directly, convert it into a temporary folder with `pdftoppm -r 80 -png <name>.pdf <folder>/page`, or without Poppler:
 
@@ -28,6 +30,21 @@ You write the content as HTML. `render.mjs` adds the Quirk styles, fonts and ico
    Done when no page has cut-off or overlapping text, or a large gap that moving a section would close.
 6. **Compare the finished text with the sources again**, every number, name and claim. Correct what is wrong and print once more. Done when the user's request is fully answered and each claim is either confirmed or marked as not confirmed.
 7. **Give the user the path of the PDF**, and say what you could not verify.
+
+## Without Node or Chrome
+
+The page then opens in the user's browser with a **Save as PDF** button.
+
+1. **Compare the text with the sources**, every number, name and claim. No check runs here, so also make sure that no sample text is left, that every icon is in the list below, and that diagrams follow the grid in `DIAGRAMS.md`.
+2. **Join the three files** in this order. The result needs nothing else, except local images next to it:
+
+   ```sh
+   cat <skill>/assets/fonts.html <skill>/assets/styles.html <name>.html > <name>-print.html
+   ```
+
+   In the Windows command prompt: `copy /b <skill>\assets\fonts.html + <skill>\assets\styles.html + <name>.html <name>-print.html`. Do not join them in PowerShell, which can damage the characters.
+3. **Open it** with `open` (macOS), `xdg-open` (Linux) or `cmd /c start "" <name>-print.html` (Windows). If you have a browser tool, look at the page yourself too.
+4. **Tell the user** the path of the page, to open it in Chrome or Edge if they can, to press **Save as PDF** and follow the hint next to it, and to look at the preview, because you have not seen the printed pages. Firefox leaves out the page numbers and can leave a heading alone at the end of a page. For a change, edit `<name>.html` and join the files again.
 
 ## Writing
 
@@ -75,4 +92,4 @@ The `<style>` in the template's head wins over the built-in styles. The defaults
 :root { --quirk-brand: #6d28d9; --quirk-text-link: #6d28d9 }
 ```
 
-If the user's project has its own `--quirk-*` values, copy them here. All names are in [`assets/report.css`](assets/report.css). Scripts in the document do not run.
+If the user's project has its own `--quirk-*` values, copy them here. All names are in [`assets/styles.html`](assets/styles.html). Scripts in the document do not run.

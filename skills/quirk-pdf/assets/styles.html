@@ -1,5 +1,5 @@
-/* Inlined into every report by render.mjs. Styles in the report's own <style> come later and win. */
-
+<!-- Goes between fonts.html and the report. The parser puts all three into one document, and styles in the report come later and win. -->
+<style>
 /* Copied from packages/react/src/tokens.stylex.ts. skills/quirk-pdf.test.ts fails when a value differs. */
 :root {
   --quirk-text: light-dark(oklch(20.5% 0 0), oklch(97% 0 0));
@@ -58,7 +58,7 @@
   --quirk-text-2xl: 24px;
 }
 
-/* render.mjs adds the document title at the bottom left. */
+/* The script below adds the document title at the bottom left. */
 @page {
   size: A4;
   margin: 14mm 16mm 18mm;
@@ -221,7 +221,7 @@ img {
   max-width: 100%;
 }
 
-/* Icons, from icons.svg */
+/* Icons, from the SVG below */
 .icon {
   flex: none;
   width: 16px;
@@ -469,3 +469,82 @@ td:not(:first-child) code {
 :is(figure, .card) .axis {
   stroke: var(--quirk-fill);
 }
+
+/* The page in a browser, before it is printed */
+@media screen {
+  body {
+    max-width: 673px;
+    margin: 40px auto 96px;
+  }
+}
+#save {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--quirk-space-4);
+  padding: var(--quirk-space-3) var(--quirk-space-4);
+  border-top: 1px solid var(--quirk-fill);
+  color: var(--quirk-text-subtle);
+  background: var(--quirk-base);
+}
+#save button {
+  flex: none;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--quirk-radius-lg);
+  font: inherit;
+  font-weight: 500;
+  color: #fff;
+  background: var(--quirk-brand);
+  cursor: pointer;
+}
+@media print {
+  #save {
+    display: none;
+  }
+}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position: absolute" aria-hidden="true">
+  <marker id="arrowhead" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 .6 7.4 4 0 7.4Z"/></marker>
+  <!-- Status -->
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 7.5v3.25M8 5.25v.01"/></symbol>
+  <symbol id="i-success" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="m5.5 8.25 1.75 1.75 3.25-3.75"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 16 16"><path d="M8 2.5 14.25 13H1.75L8 2.5ZM8 6.5V9.5M8 11.25v.01"/></symbol>
+  <symbol id="i-error" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="m6 6 4 4m0-4-4 4"/></symbol>
+  <!-- Plans and time -->
+  <symbol id="i-calendar" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 6.75h11M5.5 2v2.5M10.5 2v2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 4.75V8l2.25 1.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 16 16"><path d="M3 8h10M9.5 4.5 13 8l-3.5 3.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 16 16"><path d="M5.5 3 2.5 6l3 3M2.5 6H10a3.5 3.5 0 0 1 0 7H7"/></symbol>
+  <symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 16 16"><path d="M3.5 14V2.5h8.5L10.25 5.75 12 9H3.5"/></symbol>
+  <!-- People, money and messages -->
+  <symbol id="i-user" viewBox="0 0 16 16"><circle cx="8" cy="5.25" r="2.75"/><path d="M2.75 13.5a5.25 5.25 0 0 1 10.5 0"/></symbol>
+  <symbol id="i-money" viewBox="0 0 16 16"><rect x="1.75" y="4" width="12.5" height="8" rx="1.75"/><circle cx="8" cy="8" r="1.75"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="2"/><path d="m2.5 5 5.5 4 5.5-4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 16 16"><path d="M2.5 2.5v11h11M5.75 10.75V8M8.75 10.75V5M11.75 10.75V6.75"/></symbol>
+  <!-- Files and systems -->
+  <symbol id="i-file" viewBox="0 0 16 16"><path d="M9 2H5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 5 14h6a1.5 1.5 0 0 0 1.5-1.5v-7L9 2ZM9 2v3.5h3.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path d="M6 4h6v6m0-6-7.5 7.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 16 16"><path d="m5 4.5L1.75 8 5 11.5M11 4.5 14.25 8 11 11.5"/></symbol>
+  <symbol id="i-app" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 6.25h12"/></symbol>
+  <symbol id="i-database" viewBox="0 0 16 16"><ellipse cx="8" cy="4" rx="5" ry="2"/><path d="M3 4v8c0 1.1 2.25 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.25 2 5 2s5-.9 5-2"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 1.75 2.75 3.75 2.75 6S10 12.25 8 14c-2-1.75-2.75-3.75-2.75-6S6 3.75 8 2Z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.75"/><path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2"/></symbol>
+</svg>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const title = document.title.replace(/[\\"<\n\r]/g, (char) => `\\${char.codePointAt(0).toString(16)} `);
+  const footer = document.createElement('style');
+  footer.textContent = `@page { @bottom-left { content: "${title}"; font: 400 11px Geist, system-ui, sans-serif; color: oklch(53% 0 0); } }`;
+  document.head.append(footer);
+
+  const save = document.createElement('div');
+  save.id = 'save';
+  save.innerHTML = '<button type="button">Save as PDF</button><span>Best in Chrome or Edge. Turn off “Headers and footers” in the print window.</span>';
+  save.firstChild.addEventListener('click', () => print());
+  document.body.append(save);
+});
+</script>

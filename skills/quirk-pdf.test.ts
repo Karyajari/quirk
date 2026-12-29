@@ -17,13 +17,13 @@ function render(html: string) {
 
 test('the report uses the same token values as the components', () => {
   const tokens = new Map(Array.from(read('../packages/react/src/tokens.stylex.ts').matchAll(/'(--quirk-[\w-]+)': '(.+)',/g), (match) => [match[1], match[2]]));
-  const copies = Array.from(read('quirk-pdf/assets/report.css').matchAll(/^ {2}(--quirk-[\w-]+): (.+);$/gm));
+  const copies = Array.from(read('quirk-pdf/assets/styles.html').matchAll(/^ {2}(--quirk-[\w-]+): (.+);$/gm));
   assert.ok(copies.length > 0);
   for (const [, name, value] of copies) assert.equal(value, tokens.get(name!), name);
 });
 
 test('every token the styles use is defined', () => {
-  const css = read('quirk-pdf/assets/report.css');
+  const css = read('quirk-pdf/assets/styles.html');
   for (const [, name] of css.matchAll(/var\((--quirk-[\w-]+)/g)) assert.match(css, new RegExp(`^ {2}${name}: `, 'm'));
 });
 
@@ -31,7 +31,7 @@ test('SKILL.md lists every icon', () => {
   const list = /^Icons: (.+?)\. /m.exec(read('quirk-pdf/SKILL.md'))![1]!;
   assert.deepEqual(
     Array.from(list.matchAll(/`([\w-]+)`/g), (match) => match[1]),
-    Array.from(read('quirk-pdf/assets/icons.svg').matchAll(/<symbol id="i-([\w-]+)"/g), (match) => match[1]),
+    Array.from(read('quirk-pdf/assets/styles.html').matchAll(/<symbol id="i-([\w-]+)"/g), (match) => match[1]),
   );
 });
 

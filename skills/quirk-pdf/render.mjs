@@ -47,30 +47,15 @@ const source = resolve(input);
 if (!existsSync(source)) fail(`${source} does not exist.`);
 const target = resolve(output ?? source.replace(/\.html?$/i, '') + '.pdf');
 
-const asset = (name, encoding) => readFileSync(join(import.meta.dirname, 'assets', name), encoding);
-const font = (family, name, range) =>
-  `@font-face { font-family: ${family}; font-weight: 100 900; src: url(data:font/woff2;base64,${asset(name, 'base64')}) format("woff2"); unicode-range: ${range}; }`;
-
-const LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
+const asset = (name) => readFileSync(join(import.meta.dirname, 'assets', name), 'utf8');
 
 const html = readFileSync(source, 'utf8');
-const title = /<title>([^<]+)<\/title>/i.exec(html)?.[1].trim();
-if (!title || !/<head>/i.test(html) || !/<body[^>]*>/i.test(html)) fail('The report needs <head>, <body> and a <title>. Start from template.html.');
+if (!/<title>[^<]*[^<\s][^<]*<\/title>/i.test(html) || !/<head>/i.test(html) || !/<body[^>]*>/i.test(html)) fail('The report needs <head>, <body> and a <title>. Start from template.html.');
 
-// The title is HTML text, so decode the entities that a CSS string would print literally.
-const entities = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': '\u00a0' };
-const footer = title.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (entity) => entities[entity]).replace(/[\\"<\n\r]/g, (char) => `\\${char.codePointAt(0).toString(16)} `);
-
-const styles = [
-  font('Geist', 'geist-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'),
-  font('Geist', 'geist-latin-wght-normal.woff2', LATIN),
-  font('"Geist Mono"', 'geist-mono-latin-wght-normal.woff2', LATIN),
-  asset('report.css', 'utf8'),
-  `@page { @bottom-left { content: "${footer}"; font: 400 11px Geist, system-ui, sans-serif; color: oklch(53% 0 0); } }`,
-].join('\n');
-
-const policy = "script-src 'none'";
-const page = html.replace(/<head>/i, (tag) => `${tag}\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${policy}">\n<style>\n${styles}\n</style>`).replace(/<body[^>]*>/i, (tag) => `${tag}\n${asset('icons.svg', 'utf8')}`);
+// The nonce lets only the skill's own scripts run.
+const nonce = randomUUID();
+const styles = `${asset('fonts.html')}${asset('styles.html').replace('<script>', `<script nonce="${nonce}">`)}`;
+const page = styles.replace('<meta charset="utf-8">', (tag) => `${tag}\n<meta http-equiv="Content-Security-Policy" content="script-src 'nonce-${nonce}'">`) + html;
 
 // Chrome prints a gap for a missing icon or image and reports nothing.
 const markup = page.replace(/<!--[\s\S]*?-->/g, '').replace(/<(style|script|pre)\b[\s\S]*?<\/\1>/gi, '');
@@ -83,7 +68,7 @@ const missing = [
 ];
 if (missing.length > 0) fail(`Not found: ${[...new Set(missing)].join(', ')}`);
 
-/** Pixels between the page margins of report.css. */
+/** Pixels between the page margins of styles.html. */
 function printedArea() {
   const size = /@page[^{}]*\{[^}]*\bsize:\s*([^;}]+)/i.exec(html)?.[1].toLowerCase() ?? 'a4';
   const [short, long] = size.includes('letter') ? [215.9, 279.4] : [210, 297];
@@ -99,7 +84,7 @@ function samples() {
 }
 
 const chrome = findChrome();
-if (!chrome) fail('No Chrome, Edge or Chromium found. Install one, or set CHROME_PATH to its program file.');
+if (!chrome) fail('No Chrome, Edge or Chromium found. Set CHROME_PATH to its program file, or follow "Without Node or Chrome" in SKILL.md.');
 
 const temporary = mkdtempSync(join(tmpdir(), 'quirk-pdf-'));
 // Next to the report, so its relative image paths keep working.
@@ -130,13 +115,8 @@ try {
   copyFileSync(pdf, target);
   console.log(target);
 
-  // The nonce lets only this script run.
-  const nonce = randomUUID();
-  const check = `const page = ${JSON.stringify(printedArea())};\nconst samples = ${JSON.stringify(samples())};\n${asset('check.js', 'utf8')}`;
-  writeFileSync(
-    printed,
-    page.replace(policy, `script-src 'nonce-${nonce}'`).replace(/<\/body>(?![\s\S]*<\/body>)|$/i, () => `<script type="module" nonce="${nonce}">\n${check}</script>\n</body>`),
-  );
+  const check = `const page = ${JSON.stringify(printedArea())};\nconst samples = ${JSON.stringify(samples())};\n${asset('check.js')}`;
+  writeFileSync(printed, `${page}\n<script type="module" nonce="${nonce}">\n${check}</script>`);
   const found = /data-problems="([^"]*)"/.exec(run('--virtual-time-budget=5000', '--dump-dom'));
   if (!found) console.log('The layout check did not run, so look at the pages with extra care.');
   else {

@@ -63,7 +63,7 @@ npx skills add Karyajari/quirk
 
 | Skill | Result |
 | --- | --- |
-| [`quirk-pdf`](skills/quirk-pdf/SKILL.md) | Reports, proposals and other documents as a PDF that looks like Quirk, with tables, diagrams and charts. Needs Node 20.11+ and Chrome, Edge or Chromium 131+ |
+| [`quirk-pdf`](skills/quirk-pdf/SKILL.md) | Reports, proposals and other documents as a PDF that looks like Quirk, with tables, diagrams and charts. With Node 20.11+ and Chrome, Edge or Chromium 131+ the agent makes the PDF itself. Without them, the document opens in your browser and you save it as a PDF there |
 
 ## Repository
 

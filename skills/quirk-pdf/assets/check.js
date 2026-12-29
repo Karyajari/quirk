@@ -1,7 +1,7 @@
 // Runs in the report before it is printed, and lists problems that are easy to miss on the page images.
 // render.mjs defines `page` (size of the printed area in pixels) and `samples` (sentences of the template).
 await document.fonts.ready;
-document.body.style.width = `${page.width}px`;
+document.body.style = `width: ${page.width}px; max-width: none; margin: 0`;
 
 const problems = new Set();
 const name = (text) => {
