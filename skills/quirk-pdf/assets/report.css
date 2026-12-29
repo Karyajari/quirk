@@ -1,0 +1,449 @@
+/* Inlined into every report by render.mjs. Styles in the report's own <style> come later and win. */
+
+/* Copied from packages/react/src/tokens.stylex.ts. skills/quirk-pdf.test.ts fails when a value differs. */
+:root {
+  --quirk-text: light-dark(oklch(20.5% 0 0), oklch(97% 0 0));
+  --quirk-text-strong: light-dark(oklch(14.5% 0 0), oklch(98.5% 0 0));
+  --quirk-text-subtle: light-dark(oklch(53% 0 0), oklch(70.8% 0 0));
+  --quirk-text-link: light-dark(#007956, #00bb7f);
+  --quirk-text-info: light-dark(oklch(42.4% 0.199 265.638), oklch(70.7% 0.165 254.624));
+  --quirk-text-success: light-dark(oklch(43.2% 0.095 166.913), oklch(90.5% 0.093 164.15));
+  --quirk-text-warning: light-dark(oklch(55.5% 0.144 57.5), oklch(75% 0.183 55.934));
+  --quirk-text-danger: light-dark(oklch(50.5% 0.213 27.518), oklch(70.4% 0.191 22.216));
+  --quirk-canvas: light-dark(oklch(98.75% 0 0), oklch(10% 0 0));
+  --quirk-base: light-dark(#fff, oklch(17% 0 0));
+  --quirk-elevated: light-dark(oklch(98% 0 0), oklch(12% 0 0));
+  --quirk-recessed: light-dark(oklch(96.5% 0 0), oklch(15% 0 0));
+  --quirk-contrast: light-dark(oklch(12% 0 0), oklch(98.5% 0 0));
+  --quirk-fill: light-dark(oklch(92.2% 0 0), oklch(26.9% 0 0));
+  --quirk-interact: light-dark(oklch(87% 0 0), oklch(37.1% 0 0));
+  --quirk-hairline: light-dark(oklch(93.5% 0 0), oklch(26.9% 0 0));
+  --quirk-brand: #007956;
+  --quirk-info: oklch(62.3% 0.214 259.815);
+  --quirk-info-tint: light-dark(oklch(93.2% 0.032 255.6 / 0.45), oklch(38% 0.145 265.5 / 0.22));
+  --quirk-success: light-dark(oklch(59.6% 0.145 163.225), oklch(76.5% 0.177 163.223));
+  --quirk-success-tint: light-dark(oklch(96.2% 0.043 156.7 / 0.57), oklch(39.3% 0.096 152.3 / 0.2));
+  --quirk-warning: light-dark(oklch(73.9% 0.177 58.2), oklch(64.5% 0.168 50));
+  --quirk-warning-tint: light-dark(oklch(93.1% 0.107 94.6 / 0.2), oklch(35.3% 0.079 65 / 0.37));
+  --quirk-danger: light-dark(oklch(63.7% 0.237 25.331), oklch(57.7% 0.245 27.325));
+  --quirk-danger-tint: light-dark(oklch(93.6% 0.032 17.7 / 0.42), oklch(42.9% 0.176 28.7 / 0.17));
+  --quirk-orange: oklch(81.5% 0.197 76);
+  --quirk-teal: light-dark(oklch(51.1% 0.096 186.391), oklch(43.7% 0.078 188.216));
+  --quirk-blue: light-dark(oklch(54.6% 0.245 262.881), oklch(48.8% 0.243 264.376));
+  --quirk-purple: light-dark(oklch(55.8% 0.288 302.321), oklch(49.6% 0.265 301.924));
+  --quirk-chart-1: light-dark(#009767, #00a371);
+  --quirk-chart-2: light-dark(#257de0, #338ced);
+  --quirk-chart-3: light-dark(#f47230, #e76624);
+  --quirk-chart-4: light-dark(#6a4ce2, #9887ef);
+  --quirk-chart-5: light-dark(#ee7fac, #e24d8b);
+  --quirk-chart-6: light-dark(#f2a600, #d28e05);
+  --quirk-chart-7: light-dark(#0891b2, #0b9dc0);
+  --quirk-chart-8: light-dark(#62a400, #6aa510);
+  --quirk-space-1: 4px;
+  --quirk-space-1-5: 6px;
+  --quirk-space-2: 8px;
+  --quirk-space-3: 12px;
+  --quirk-space-4: 16px;
+  --quirk-space-6: 24px;
+  --quirk-radius-sm: 4px;
+  --quirk-radius-md: 6px;
+  --quirk-radius-lg: 8px;
+  --quirk-radius-xl: 12px;
+  --quirk-radius-full: 9999px;
+  --quirk-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --quirk-text-xs: 12px;
+  --quirk-text-sm: 13px;
+  --quirk-text-base: 14px;
+  --quirk-text-lg: 16px;
+  --quirk-text-2xl: 24px;
+}
+
+/* render.mjs adds the document title at the bottom left. */
+@page {
+  size: A4;
+  margin: 14mm 16mm 18mm;
+  @bottom-right {
+    content: counter(page) " of " counter(pages);
+    font: 400 11px Geist, system-ui, sans-serif;
+    color: oklch(53% 0 0);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: light;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body {
+  margin: 0;
+  font: 400 var(--quirk-text-sm) / 1.5 Geist, system-ui, sans-serif;
+  color: var(--quirk-text);
+  overflow-wrap: break-word;
+}
+
+/* Page breaks */
+h1,
+h2,
+h3 {
+  break-after: avoid;
+}
+.card,
+.banner,
+figure,
+pre,
+blockquote,
+tr,
+li {
+  break-inside: avoid;
+}
+.card.split,
+pre.split {
+  break-inside: auto;
+}
+
+/* Text */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--quirk-space-2);
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: var(--quirk-text-strong);
+}
+.brand img,
+.brand svg {
+  height: 22px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--quirk-text-strong);
+}
+h1 {
+  font-size: var(--quirk-text-2xl);
+  letter-spacing: -0.02em;
+}
+h2 {
+  margin: var(--quirk-space-6) 0 var(--quirk-space-2);
+  font-size: var(--quirk-text-lg);
+  letter-spacing: -0.01em;
+}
+h3 {
+  margin: var(--quirk-space-4) 0 var(--quirk-space-1);
+  font-size: var(--quirk-text-base);
+}
+p,
+ul,
+ol,
+pre,
+blockquote,
+figure {
+  margin: var(--quirk-space-2) 0 0;
+}
+:is(h1, h2, h3) + :is(p, ul, ol, pre, blockquote, figure, .card, .banner) {
+  margin-top: 0;
+}
+.new-page {
+  margin-top: 0;
+  break-before: page;
+}
+.subtitle {
+  color: var(--quirk-text-subtle);
+}
+.subtitle + .banner {
+  margin-top: var(--quirk-space-4);
+}
+b,
+strong {
+  font-weight: 600;
+  color: var(--quirk-text-strong);
+}
+a {
+  color: var(--quirk-text-link);
+  text-underline-offset: 2px;
+}
+ul,
+ol {
+  padding-inline-start: 20px;
+}
+li + li {
+  margin-top: var(--quirk-space-1);
+}
+li::marker {
+  color: var(--quirk-text-subtle);
+}
+ul.checks {
+  padding: 0;
+  list-style: none;
+}
+ul.checks > li {
+  display: flex;
+  gap: var(--quirk-space-2);
+}
+blockquote {
+  padding-inline-start: var(--quirk-space-3);
+  border-inline-start: 2px solid var(--quirk-interact);
+  color: var(--quirk-text-subtle);
+}
+code {
+  padding: 1px 4px;
+  border-radius: var(--quirk-radius-sm);
+  background: var(--quirk-fill);
+  font-family: 'Geist Mono', var(--quirk-font-mono);
+  font-size: 0.9em;
+}
+pre {
+  padding: 10px;
+  border-radius: var(--quirk-radius-md);
+  background: var(--quirk-recessed);
+  font-size: var(--quirk-text-xs);
+  white-space: pre-wrap;
+  box-decoration-break: clone;
+}
+pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+img {
+  max-width: 100%;
+}
+
+/* Icons, from icons.svg */
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+td .icon {
+  margin-inline-end: var(--quirk-space-2);
+}
+:is(.checks, .banner) > * > .icon,
+.banner > .icon {
+  margin-top: 1px;
+}
+.blue {
+  color: var(--quirk-blue);
+}
+.green {
+  color: var(--quirk-success);
+}
+.orange {
+  color: var(--quirk-warning);
+}
+.red {
+  color: var(--quirk-danger);
+}
+.purple {
+  color: var(--quirk-purple);
+}
+.teal {
+  color: var(--quirk-teal);
+}
+.grey {
+  color: var(--quirk-text-subtle);
+}
+
+/* Banner */
+.banner {
+  display: flex;
+  gap: var(--quirk-space-2);
+  margin-top: var(--quirk-space-3);
+  padding: 10px var(--quirk-space-3);
+  border-radius: var(--quirk-radius-lg);
+  line-height: 1.4;
+}
+.banner :is(b, strong, a) {
+  color: inherit;
+}
+.banner p {
+  margin: 2px 0 0;
+}
+.banner.info {
+  color: var(--quirk-text-info);
+  background: var(--quirk-info-tint);
+}
+.banner.warning {
+  color: var(--quirk-text-warning);
+  background: var(--quirk-warning-tint);
+}
+.banner.error {
+  color: var(--quirk-text-danger);
+  background: var(--quirk-danger-tint);
+}
+.banner.neutral {
+  background: color-mix(in oklch, var(--quirk-contrast) 5%, transparent);
+}
+
+/* Card. Borders replace the component's shadows, which PDF viewers draw as blurry images. */
+.card {
+  margin: var(--quirk-space-3) 0 0;
+  padding: var(--quirk-space-1-5);
+  border: 1px solid var(--quirk-hairline);
+  border-radius: var(--quirk-radius-xl);
+  background: var(--quirk-elevated);
+  box-decoration-break: clone;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--quirk-space-2);
+  padding: 2px var(--quirk-space-3) var(--quirk-space-1-5);
+  font-weight: 500;
+  color: var(--quirk-text-subtle);
+  break-after: avoid;
+}
+.card-body {
+  padding: var(--quirk-space-3);
+  border: 1px solid var(--quirk-fill);
+  border-radius: var(--quirk-radius-lg);
+  background: var(--quirk-base);
+  overflow: hidden;
+  box-decoration-break: clone;
+}
+.card-body:has(> table) {
+  padding: 0;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 7px var(--quirk-space-3);
+  text-align: start;
+  vertical-align: top;
+}
+th {
+  border-bottom: 1px solid var(--quirk-fill);
+  font-weight: 600;
+  vertical-align: bottom;
+}
+tbody tr:nth-child(even) {
+  background: var(--quirk-elevated);
+}
+td.label {
+  width: 26%;
+  font-weight: 500;
+  color: var(--quirk-text-strong);
+}
+.num {
+  text-align: end;
+}
+.num,
+.nowrap {
+  white-space: nowrap;
+}
+.break {
+  overflow-wrap: anywhere;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--quirk-space-1-5);
+  padding: 1px var(--quirk-space-2);
+  border-radius: var(--quirk-radius-full);
+  background: var(--quirk-fill);
+  font-size: var(--quirk-text-xs);
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.badge.info {
+  color: var(--quirk-text-info);
+  background: var(--quirk-info-tint);
+}
+.badge.success {
+  color: var(--quirk-text-success);
+  background: var(--quirk-success-tint);
+}
+.badge.warning {
+  color: var(--quirk-text-warning);
+  background: var(--quirk-warning-tint);
+}
+.badge.error {
+  color: var(--quirk-text-danger);
+  background: var(--quirk-danger-tint);
+}
+
+/* Diagrams and charts. See DIAGRAMS.md. */
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+figure text {
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--quirk-text);
+}
+figure text.small {
+  font-size: 10.5px;
+  font-weight: 400;
+  fill: var(--quirk-text-subtle);
+}
+figure text.left {
+  text-anchor: start;
+}
+figure text.right {
+  text-anchor: end;
+}
+figure .box {
+  fill: var(--quirk-base);
+  stroke: var(--quirk-interact);
+}
+figure .box.blue {
+  fill: var(--quirk-info-tint);
+  stroke: var(--quirk-info);
+}
+figure .box.green {
+  fill: var(--quirk-success-tint);
+  stroke: var(--quirk-success);
+}
+figure .box.orange {
+  fill: var(--quirk-warning-tint);
+  stroke: var(--quirk-warning);
+}
+figure .box.red {
+  fill: var(--quirk-danger-tint);
+  stroke: var(--quirk-danger);
+}
+figure .group {
+  fill: var(--quirk-elevated);
+  stroke: var(--quirk-interact);
+  stroke-dasharray: 4 3;
+}
+figure .arrow {
+  fill: none;
+  stroke: var(--quirk-text-subtle);
+  stroke-width: 1.2;
+  marker-end: url(#arrowhead);
+}
+figure .arrow.dashed {
+  stroke-dasharray: 4 3;
+}
+#arrowhead path {
+  fill: var(--quirk-text-subtle);
+}
+figure .axis {
+  stroke: var(--quirk-fill);
+}

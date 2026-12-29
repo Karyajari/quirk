@@ -53,6 +53,18 @@ npx @quirk-ui/cli eject button
 
 The look follows [Kumo](https://kumo-ui.com), Cloudflare's design system.
 
+## Agent skills
+
+Skills for coding agents such as Claude Code, Codex and Cursor:
+
+```bash
+npx skills add Karyajari/quirk
+```
+
+| Skill | Result |
+| --- | --- |
+| [`quirk-pdf`](skills/quirk-pdf/SKILL.md) | Reports, proposals and other documents as a PDF that looks like Quirk, with tables, diagrams and charts. Needs Node 20.11+ and Chrome, Edge or Chromium 131+ |
+
 ## Repository
 
 | Path | Content |
@@ -60,6 +72,7 @@ The look follows [Kumo](https://kumo-ui.com), Cloudflare's design system.
 | `packages/react` | The components, one file each in `src` |
 | `packages/cli` | The `quirk eject` command |
 | `apps/docs` | Documentation site, built with TanStack Start and Fumadocs: guides, examples and generated prop tables |
+| `skills` | The agent skills, one folder each |
 | `fixtures` | Next.js and Vite apps that install the packed packages, compare ejected copies with the originals, and use every component in a browser |
 
 ## Develop
@@ -72,7 +85,7 @@ pnpm --filter @quirk-ui/react exec playwright install chromium
 pnpm dev            # builds the packages, then starts the docs
 pnpm lint
 pnpm typecheck      # run pnpm build once before this
-pnpm test           # component tests in Chromium, CLI tests in Node
+pnpm test           # component tests in Chromium, CLI and skill tests in Node
 pnpm test:fixtures  # packed packages in real apps, with the sanity check
 ```
 

@@ -10,7 +10,7 @@
     "dev": "pnpm build && pnpm --filter docs dev",
     "typecheck": "pnpm --parallel --aggregate-output -r typecheck",
     "lint": "oxlint --deny-warnings",
-    "test": "pnpm --parallel --aggregate-output -r test",
+    "test": "node --test \"skills/*.test.ts\" && pnpm --parallel --aggregate-output -r test",
     "test:fixtures": "node fixtures/run.ts",
     "changeset": "changeset",
     "release": "pnpm build && changeset publish"
