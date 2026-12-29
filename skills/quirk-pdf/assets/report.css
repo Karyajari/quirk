@@ -90,6 +90,7 @@ h2,
 h3 {
   break-after: avoid;
 }
+p,
 .card,
 .banner,
 figure,
@@ -102,6 +103,10 @@ li {
 .card.split,
 pre.split {
   break-inside: auto;
+}
+/* A split table starts with at least two rows. The end has no such rule, because tall rows would leave a large gap. */
+tbody tr:first-child {
+  break-after: avoid;
 }
 
 /* Text */
@@ -146,7 +151,8 @@ blockquote,
 figure {
   margin: var(--quirk-space-2) 0 0;
 }
-:is(h1, h2, h3) + :is(p, ul, ol, pre, blockquote, figure, .card, .banner) {
+:is(h2, h3) + :is(p, ul, ol, pre, blockquote, figure, .card, .banner),
+h1 + .subtitle {
   margin-top: 0;
 }
 .new-page {
@@ -230,6 +236,13 @@ img {
 td .icon {
   margin-inline-end: var(--quirk-space-2);
 }
+/* The icon hangs in the padding, so a long name lines up under its own text. */
+td:has(> .icon:first-child) {
+  padding-inline-start: 36px;
+}
+td > .icon:first-child {
+  margin-inline-start: -24px;
+}
 :is(.checks, .banner) > * > .icon,
 .banner > .icon {
   margin-top: 1px;
@@ -267,6 +280,9 @@ td .icon {
 }
 .banner :is(b, strong, a) {
   color: inherit;
+}
+.banner code {
+  background: color-mix(in oklch, currentcolor 10%, transparent);
 }
 .banner p {
   margin: 2px 0 0;
@@ -350,7 +366,13 @@ td.label {
 .nowrap {
   white-space: nowrap;
 }
+/* Long code in one column would squeeze the text beside it. The first column holds names, which stay whole. */
+td:not(:first-child) code {
+  overflow-wrap: anywhere;
+}
 .break {
+  /* Without a minimum, the table shrinks this column to a few letters. */
+  min-width: 140px;
   overflow-wrap: anywhere;
 }
 
@@ -385,65 +407,65 @@ td.label {
 }
 
 /* Diagrams and charts. See DIAGRAMS.md. */
-figure svg {
+:is(figure, .card) svg:not(.icon) {
   display: block;
   width: 100%;
   height: auto;
 }
-figure text {
+:is(figure, .card) text {
   font-size: 12px;
   font-weight: 600;
   text-anchor: middle;
   fill: var(--quirk-text);
 }
-figure text.small {
+:is(figure, .card) text.small {
   font-size: 10.5px;
   font-weight: 400;
   fill: var(--quirk-text-subtle);
 }
-figure text.left {
+:is(figure, .card) text.left {
   text-anchor: start;
 }
-figure text.right {
+:is(figure, .card) text.right {
   text-anchor: end;
 }
-figure .box {
+:is(figure, .card) .box {
   fill: var(--quirk-base);
   stroke: var(--quirk-interact);
 }
-figure .box.blue {
+:is(figure, .card) .box.blue {
   fill: var(--quirk-info-tint);
   stroke: var(--quirk-info);
 }
-figure .box.green {
+:is(figure, .card) .box.green {
   fill: var(--quirk-success-tint);
   stroke: var(--quirk-success);
 }
-figure .box.orange {
+:is(figure, .card) .box.orange {
   fill: var(--quirk-warning-tint);
   stroke: var(--quirk-warning);
 }
-figure .box.red {
+:is(figure, .card) .box.red {
   fill: var(--quirk-danger-tint);
   stroke: var(--quirk-danger);
 }
-figure .group {
+:is(figure, .card) .group {
   fill: var(--quirk-elevated);
   stroke: var(--quirk-interact);
   stroke-dasharray: 4 3;
 }
-figure .arrow {
+:is(figure, .card) .arrow {
   fill: none;
   stroke: var(--quirk-text-subtle);
   stroke-width: 1.2;
   marker-end: url(#arrowhead);
 }
-figure .arrow.dashed {
+:is(figure, .card) .arrow.dashed {
   stroke-dasharray: 4 3;
 }
 #arrowhead path {
   fill: var(--quirk-text-subtle);
 }
-figure .axis {
+:is(figure, .card) .axis {
   stroke: var(--quirk-fill);
 }

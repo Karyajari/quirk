@@ -1,5 +1,6 @@
 // Prints a report to PDF with Chrome: node render.mjs report.html [report.pdf]
 import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { basename, delimiter, dirname, extname, join, resolve } from 'node:path';
@@ -68,7 +69,8 @@ const styles = [
   `@page { @bottom-left { content: "${footer}"; font: 400 11px Geist, system-ui, sans-serif; color: oklch(53% 0 0); } }`,
 ].join('\n');
 
-const page = html.replace(/<head>/i, (tag) => `${tag}\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="script-src 'none'">\n<style>\n${styles}\n</style>`).replace(/<body[^>]*>/i, (tag) => `${tag}\n${asset('icons.svg', 'utf8')}`);
+const policy = "script-src 'none'";
+const page = html.replace(/<head>/i, (tag) => `${tag}\n<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${policy}">\n<style>\n${styles}\n</style>`).replace(/<body[^>]*>/i, (tag) => `${tag}\n${asset('icons.svg', 'utf8')}`);
 
 // Chrome prints a gap for a missing icon or image and reports nothing.
 const markup = page.replace(/<!--[\s\S]*?-->/g, '').replace(/<(style|script|pre)\b[\s\S]*?<\/\1>/gi, '');
@@ -81,6 +83,21 @@ const missing = [
 ];
 if (missing.length > 0) fail(`Not found: ${[...new Set(missing)].join(', ')}`);
 
+/** Pixels between the page margins of report.css. */
+function printedArea() {
+  const size = /@page[^{}]*\{[^}]*\bsize:\s*([^;}]+)/i.exec(html)?.[1].toLowerCase() ?? 'a4';
+  const [short, long] = size.includes('letter') ? [215.9, 279.4] : [210, 297];
+  const [width, height] = size.includes('landscape') ? [long, short] : [short, long];
+  const pixels = (millimetres) => (millimetres * 96) / 25.4;
+  return { width: pixels(width - 32), height: pixels(height - 32) };
+}
+
+/** Sentences of the template that a finished report should not contain. */
+function samples() {
+  const template = readFileSync(join(import.meta.dirname, 'template.html'), 'utf8');
+  return Array.from(template.matchAll(/<(p|li|td|h1)\b[^>]*>([\s\S]*?)<\/\1>/g), (match) => match[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()).filter((text) => text.length >= 12);
+}
+
 const chrome = findChrome();
 if (!chrome) fail('No Chrome, Edge or Chromium found. Install one, or set CHROME_PATH to its program file.');
 
@@ -88,36 +105,44 @@ const temporary = mkdtempSync(join(tmpdir(), 'quirk-pdf-'));
 // Next to the report, so its relative image paths keep working.
 const printed = join(dirname(source), `.${basename(source, extname(source))}.${process.pid}.html`);
 try {
-  writeFileSync(printed, page);
   const pdf = join(temporary, 'report.pdf');
-  const print = (...extra) => {
-    try {
-      return execFileSync(
-        chrome,
-        [
-          '--headless',
-          '--disable-gpu',
-          '--no-first-run',
-          '--no-pdf-header-footer',
-          '--generate-pdf-document-outline',
-          `--user-data-dir=${join(temporary, 'profile')}`,
-          ...extra,
-          `--print-to-pdf=${pdf}`,
-          pathToFileURL(printed).href,
-        ],
-        { encoding: 'utf8', stdio: 'pipe', timeout: 60_000 },
-      );
-    } catch (error) {
-      return `${error.message}\n${error.stderr ?? ''}`;
-    }
+  const run = (...args) => {
+    const start = (...extra) => {
+      try {
+        return execFileSync(
+          chrome,
+          ['--headless', '--disable-gpu', '--no-first-run', `--user-data-dir=${join(temporary, 'profile')}`, ...extra, ...args, pathToFileURL(printed).href],
+          { encoding: 'utf8', stdio: 'pipe', timeout: 60_000, maxBuffer: 256 * 1024 * 1024 },
+        );
+      } catch (error) {
+        return `${error.message}\n${error.stderr ?? ''}`;
+      }
+    };
+    const log = start();
+    // Containers and Playwright's Chromium on Ubuntu have no sandbox. The report runs no scripts of its own, see the policy above.
+    return /No usable sandbox|without --no-sandbox/.test(log) ? start('--no-sandbox') : log;
   };
-  let log = print();
-  // Containers and Playwright's Chromium on Ubuntu have no sandbox. The report runs no scripts, see the policy above.
-  if (/No usable sandbox|without --no-sandbox/.test(log)) log = print('--no-sandbox');
+
+  writeFileSync(printed, page);
+  const log = run('--no-pdf-header-footer', '--generate-pdf-document-outline', `--print-to-pdf=${pdf}`);
   // Chrome can exit with 0 and still print nothing.
   if (!existsSync(pdf)) throw new Error(`${chrome} made no PDF.\n${log}`);
   copyFileSync(pdf, target);
   console.log(target);
+
+  // The nonce lets only this script run.
+  const nonce = randomUUID();
+  const check = `const page = ${JSON.stringify(printedArea())};\nconst samples = ${JSON.stringify(samples())};\n${asset('check.js', 'utf8')}`;
+  writeFileSync(
+    printed,
+    page.replace(policy, `script-src 'nonce-${nonce}'`).replace(/<\/body>(?![\s\S]*<\/body>)|$/i, () => `<script type="module" nonce="${nonce}">\n${check}</script>\n</body>`),
+  );
+  const found = /data-problems="([^"]*)"/.exec(run('--virtual-time-budget=5000', '--dump-dom'));
+  if (!found) console.log('The layout check did not run, so look at the pages with extra care.');
+  else {
+    const problems = JSON.parse(decodeURIComponent(found[1]));
+    console.log(problems.length > 0 ? `Problems to fix (${problems.length}):\n${problems.map((problem) => `- ${problem}`).join('\n')}` : 'The layout check found no problems.');
+  }
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
