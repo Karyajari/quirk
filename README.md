@@ -10,7 +10,8 @@
   <a href="https://quirk.karyajari.id/docs">Docs</a> ·
   <a href="https://quirk.karyajari.id/docs/gallery">Gallery</a> ·
   <a href="https://quirk.karyajari.id/docs/theming">Theming</a> ·
-  <a href="https://quirk.karyajari.id/docs/cli">CLI</a>
+  <a href="https://quirk.karyajari.id/docs/cli">CLI</a> ·
+  <a href="https://quirk.karyajari.id/docs/skills/quirk-pdf">Skills</a>
 </p>
 
 <p align="center">
@@ -63,7 +64,7 @@ npx skills add Karyajari/quirk
 
 | Skill | Result |
 | --- | --- |
-| [`quirk-pdf`](skills/quirk-pdf/SKILL.md) | Reports, proposals and other documents as a PDF that looks like Quirk, with tables, diagrams and charts. With Node 20.11+ and Chrome, Edge or Chromium 131+ the agent makes the PDF itself. Without them, the document opens in your browser and you save it as a PDF there |
+| [`quirk-pdf`](skills/quirk-pdf/SKILL.md) | Reports, proposals and other documents as a PDF that looks like Quirk, with tables, diagrams and charts. The agent makes the PDF with Node and Chrome. Without them, you save it from your browser. [Guide](https://quirk.karyajari.id/docs/skills/quirk-pdf) |
 
 ## Repository
 
