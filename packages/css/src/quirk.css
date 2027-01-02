@@ -1,0 +1,724 @@
+/* Quirk UI for plain HTML, without React. scripts/build.ts adds the tokens and writes dist/quirk.css.
+   The values come from the components. packages/react/test/html.test.tsx compares the two. */
+
+:root {
+  color-scheme: light dark;
+  accent-color: var(--quirk-brand);
+}
+[data-mode='light'] {
+  color-scheme: light;
+}
+[data-mode='dark'] {
+  color-scheme: dark;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+body,
+[data-mode] {
+  color: var(--quirk-text);
+  background-color: var(--quirk-canvas);
+}
+body {
+  margin: 0;
+  font: 400 var(--quirk-text-base) / 1.5 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+main {
+  max-width: 960px;
+  margin-inline: auto;
+  padding: var(--quirk-space-6) var(--quirk-space-4);
+}
+:where(img, svg, video) {
+  max-width: 100%;
+}
+:where(img, video) {
+  height: auto;
+}
+
+/* Space between blocks. `:where` keeps it weaker than every rule below. */
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, pre, blockquote, figure, hr, fieldset, button, input, select, textarea) {
+  margin: 0;
+}
+:where(* + :is(p, ul, ol, dl, pre, blockquote, figure, hr, table, form, fieldset, details, section, article, label, .field, .card, .banner, .row, .grid)),
+:where(:is(p, ul, ol, dl, pre, blockquote, figure, hr, table, form, fieldset, details, section, article, label, .field, .card, .banner, .row, .grid) + *) {
+  margin-block-start: var(--quirk-space-4);
+}
+:where(* + :is(h1, h2, h3, h4, h5, h6)) {
+  margin-block-start: var(--quirk-space-6);
+}
+:where(small + :is(h1, h2, h3, h4, h5, h6)) {
+  margin-block-start: 0;
+}
+:where(:is(h1, h2, h3, h4, h5, h6) + *) {
+  margin-block-start: var(--quirk-space-2);
+}
+
+/* Layout */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--quirk-space-2);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--quirk-space-4);
+}
+:is(.row, .grid, .field, label) > * {
+  margin-block-start: 0;
+}
+
+/* Text */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--quirk-text-base);
+  font-weight: 600;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+h1 {
+  font-size: var(--quirk-text-3xl);
+  line-height: 1.2;
+}
+h2 {
+  font-size: var(--quirk-text-2xl);
+  line-height: 1.3;
+}
+h3 {
+  font-size: var(--quirk-text-lg);
+}
+b,
+strong {
+  font-weight: 600;
+}
+small {
+  font-size: var(--quirk-text-sm);
+  font-weight: 400;
+  line-height: 1.375;
+  color: var(--quirk-text-subtle);
+}
+a:not(.button) {
+  border-radius: var(--quirk-radius-sm);
+  outline: none;
+  color: var(--quirk-text-link);
+  text-decoration: underline 0.0625em color-mix(in oklch, currentcolor 40%, transparent);
+  text-underline-offset: 0.15em;
+  &:hover {
+    text-decoration-color: currentcolor;
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--quirk-brand);
+  }
+}
+ul,
+ol {
+  padding-inline-start: var(--quirk-space-6);
+}
+li + li {
+  margin-block-start: var(--quirk-space-1);
+}
+li::marker {
+  color: var(--quirk-text-subtle);
+}
+blockquote {
+  padding-inline-start: var(--quirk-space-3);
+  border-inline-start: 2px solid var(--quirk-interact);
+  color: var(--quirk-text-subtle);
+}
+code,
+kbd {
+  padding: 1px 4px;
+  border-radius: var(--quirk-radius-sm);
+  background-color: var(--quirk-fill);
+  font-family: var(--quirk-font-mono);
+  font-size: 0.9em;
+}
+pre {
+  padding: 10px;
+  overflow-x: auto;
+  border-radius: var(--quirk-radius-md);
+  background-color: var(--quirk-recessed);
+  font-family: var(--quirk-font-mono);
+  font-size: var(--quirk-text-sm);
+  & code {
+    padding: 0;
+    background-color: transparent;
+    font-size: inherit;
+  }
+}
+hr {
+  height: 1px;
+  border: 0;
+  background-color: var(--quirk-line);
+}
+
+/* Buttons: <button> or <a class="button">, with `primary`, `outline`, `ghost` or `destructive`, and `sm` or `lg` */
+:where(button, .button, input:is([type='button'], [type='submit'], [type='reset'])) {
+  --_edge: 0 0 0 1px var(--quirk-line), var(--quirk-shadow-xs);
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--quirk-space-1-5);
+  width: max-content;
+  height: var(--quirk-control-base);
+  padding-inline: var(--quirk-space-3);
+  border: 0;
+  border-radius: var(--quirk-radius-lg);
+  outline: none;
+  font-family: inherit;
+  font-size: var(--quirk-text-base);
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  cursor: pointer;
+  color: var(--quirk-text);
+  background-color: var(--quirk-base);
+  box-shadow: var(--_edge);
+  /* Goes in at once and comes back slowly, so a quick tap still shows. */
+  transition: box-shadow var(--quirk-duration-base);
+  &:hover:where(:not(:disabled)) {
+    background-color: var(--quirk-tint);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--quirk-brand);
+  }
+  &:active:where(:not(:disabled)) {
+    box-shadow: var(--_edge), var(--quirk-shadow-press);
+    transition-duration: 0ms;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+:where(button, .button, input) {
+  &:is(.primary, .destructive) {
+    --_fill: var(--quirk-brand);
+    --_light: 8%;
+    color: var(--quirk-text-on-brand);
+    background: linear-gradient(to bottom, color-mix(in oklch, var(--_fill), white var(--_light)), var(--_fill)) var(--_fill);
+    box-shadow:
+      0 0 0 1px color-mix(in oklch, var(--_fill), black 10%),
+      inset 0 1px 0 0 color-mix(in oklch, var(--_fill), white 30%);
+    &:hover:where(:not(:disabled)) {
+      --_light: 16%;
+    }
+    &:focus-visible {
+      box-shadow:
+        0 0 0 2px var(--quirk-base),
+        0 0 0 4px var(--_fill);
+    }
+    &:active:where(:not(:disabled)) {
+      background-image: linear-gradient(to bottom, color-mix(in oklch, var(--_fill), black 18%), var(--_fill));
+      box-shadow:
+        0 0 0 1px color-mix(in oklch, var(--_fill), black 20%),
+        inset 0 2px 5px 0 color-mix(in oklch, var(--_fill), black 45%);
+    }
+  }
+  &.destructive {
+    --_fill: var(--quirk-danger);
+    --_light: 15%;
+    color: #fff;
+    &:hover:where(:not(:disabled)) {
+      --_light: 30%;
+    }
+  }
+  &:is(.outline, .ghost) {
+    background-color: transparent;
+  }
+  &.outline {
+    &:hover:where(:not(:active, :disabled)) {
+      color: var(--quirk-text-strong);
+      background-color: transparent;
+      box-shadow: 0 0 0 1px color-mix(in oklch, var(--quirk-focus) 25%, transparent);
+    }
+    &:focus-visible:where(:not(:active)) {
+      box-shadow: 0 0 0 2px var(--quirk-brand);
+    }
+  }
+  &.ghost {
+    box-shadow: none;
+    &:hover:where(:not(:disabled)) {
+      background-color: var(--quirk-tint);
+    }
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--quirk-brand);
+    }
+    &:active:where(:not(:disabled)) {
+      box-shadow: var(--quirk-shadow-press);
+    }
+  }
+}
+:where(button, .button, input, select, textarea) {
+  &.sm {
+    height: var(--quirk-control-sm);
+    gap: var(--quirk-space-1);
+    padding-inline: var(--quirk-space-2);
+    border-radius: var(--quirk-radius-md);
+    font-size: var(--quirk-text-xs);
+    line-height: 16px;
+  }
+  &.lg {
+    height: var(--quirk-control-lg);
+    gap: var(--quirk-space-2);
+    padding-inline: var(--quirk-space-4);
+  }
+}
+
+/* Text fields and selects */
+:where(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='image'], [type='button'], [type='submit'], [type='reset']), textarea, select) {
+  width: 100%;
+  min-width: 0;
+  height: var(--quirk-control-base);
+  padding-inline: var(--quirk-space-3);
+  border: 0;
+  border-radius: var(--quirk-radius-lg);
+  outline: none;
+  font-family: inherit;
+  font-size: var(--quirk-text-base);
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--quirk-text);
+  background-color: var(--quirk-control);
+  box-shadow: 0 0 0 1px var(--quirk-line);
+  &::placeholder {
+    color: var(--quirk-text-placeholder);
+    opacity: 1;
+  }
+  &:focus {
+    box-shadow: 0 0 0 1.5px color-mix(in oklch, var(--quirk-focus) 50%, transparent);
+  }
+  &:is(:user-invalid, [aria-invalid='true']) {
+    box-shadow: 0 0 0 1px var(--quirk-danger);
+    &:focus {
+      box-shadow: 0 0 0 1.5px color-mix(in oklch, var(--quirk-danger) 50%, transparent);
+    }
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+textarea,
+select:is([multiple], [size]) {
+  display: block;
+  height: auto;
+  padding-block: var(--quirk-space-2);
+}
+/* A select has no ::after, and an image cannot read the tokens, so the arrow is a grey that works in both modes. */
+select:not([multiple], [size]) {
+  appearance: none;
+  padding-inline-end: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808080' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 6 3-3 3 3M5 10l3 3 3-3'/%3E%3C/svg%3E");
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  &:dir(rtl) {
+    background-position-x: 12px;
+  }
+}
+input[type='file'] {
+  padding: 5px;
+  line-height: 26px;
+  &::file-selector-button {
+    height: var(--quirk-control-sm);
+    margin-inline-end: var(--quirk-space-2);
+    padding: 0 var(--quirk-space-2);
+    border: 0;
+    border-radius: var(--quirk-radius-sm);
+    font: inherit;
+    font-weight: 500;
+    color: inherit;
+    background-color: var(--quirk-fill);
+    cursor: pointer;
+  }
+}
+input[type='range'] {
+  width: 100%;
+}
+
+/* Labels: <label>Email <input></label>, or <div class="field"> around a label, a control and a <small> */
+label,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--quirk-space-2);
+  min-width: 0;
+}
+label,
+legend {
+  padding: 0;
+  font-size: var(--quirk-text-base);
+  font-weight: 500;
+  line-height: 20px;
+}
+:is(:user-invalid, [aria-invalid='true']) ~ small {
+  color: var(--quirk-text-danger);
+}
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+legend + * {
+  margin-block-start: var(--quirk-space-3);
+}
+
+/* Checkboxes, radio buttons and switches: <label><input type="checkbox" role="switch"> Text</label> */
+label:has(> input:is([type='checkbox'], [type='radio'])) {
+  flex-direction: row;
+  align-items: flex-start;
+  width: fit-content;
+  font-weight: 400;
+  cursor: pointer;
+  &:has(> [role='switch']) {
+    font-weight: 500;
+  }
+  &:has(> :disabled) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  & + & {
+    margin-block-start: var(--quirk-space-2);
+  }
+}
+input:is([type='checkbox'], [type='radio']) {
+  appearance: none;
+  display: inline-grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0;
+  border-radius: var(--quirk-radius-sm);
+  outline: none;
+  vertical-align: middle;
+  cursor: inherit;
+  color: var(--quirk-text-on-brand);
+  background-color: var(--quirk-base);
+  box-shadow: 0 0 0 1px var(--quirk-interact);
+  /* `:where` lets radio buttons and switches replace the mark. */
+  &:where(:checked, [type='checkbox']:indeterminate) {
+    background-color: var(--quirk-brand);
+    box-shadow: 0 0 0 1px var(--quirk-brand);
+    &::before {
+      content: '';
+      width: 12px;
+      height: 12px;
+      background-color: currentcolor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");
+    }
+  }
+  &[type='checkbox']:indeterminate::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 8h8'/%3E%3C/svg%3E");
+  }
+  &:is(:user-invalid, [aria-invalid='true']) {
+    box-shadow: 0 0 0 1px var(--quirk-danger);
+  }
+  &:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--quirk-base),
+      0 0 0 4px var(--quirk-brand);
+  }
+}
+input[type='radio'] {
+  border-radius: var(--quirk-radius-full);
+  &:checked::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    mask: none;
+  }
+}
+input[type='checkbox'][role='switch'] {
+  place-content: stretch start;
+  width: 36px;
+  height: 18px;
+  margin: 1px 0;
+  border-radius: var(--quirk-radius-md);
+  background-color: var(--quirk-fill);
+  transition: background-color var(--quirk-duration-fast);
+  &::before {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border-radius: inherit;
+    background-color: #fff;
+    mask: none;
+    box-shadow:
+      0 0 1px 0.5px rgb(0 0 0 / 0.12),
+      0 1px 2px rgb(0 0 0 / 0.08);
+    transition: translate var(--quirk-duration-fast);
+  }
+  &:checked {
+    background-color: var(--quirk-brand);
+    box-shadow: 0 0 0 1px var(--quirk-interact);
+    &::before {
+      translate: 100%;
+    }
+    &:dir(rtl)::before {
+      translate: -100%;
+    }
+    &:focus-visible {
+      box-shadow:
+        0 0 0 2px var(--quirk-base),
+        0 0 0 4px var(--quirk-brand);
+    }
+  }
+}
+
+/* Cards and dialogs. The thick border is the tinted frame, and <header> and <footer> continue it. */
+.card,
+dialog {
+  --_padding: var(--quirk-space-4);
+  padding: var(--_padding);
+  border: var(--quirk-space-1-5) solid var(--quirk-elevated);
+  border-radius: var(--quirk-radius-xl);
+  color: var(--quirk-text);
+  background-color: var(--quirk-base);
+  box-shadow:
+    0 0 0 1px var(--quirk-hairline),
+    inset 0 0 0 1px var(--quirk-fill);
+  & > :is(header, footer),
+  & > form > footer {
+    display: flex;
+    align-items: center;
+    gap: var(--quirk-space-2);
+    margin-inline: calc(-1 * var(--_padding));
+    background-color: var(--quirk-elevated);
+  }
+  & > header {
+    margin-block-start: calc(-1 * var(--_padding));
+    padding: 2px var(--quirk-space-4) var(--quirk-space-2);
+    border-block-end: 1px solid var(--quirk-fill);
+    font-weight: 500;
+    color: var(--quirk-text-subtle);
+    & > :is(h1, h2, h3, h4, h5, h6) {
+      font: inherit;
+    }
+    & + * {
+      margin-block-start: var(--quirk-space-4);
+    }
+  }
+  & > footer,
+  & > form > footer {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-block: var(--quirk-space-4) calc(-1 * var(--_padding));
+    padding: var(--quirk-space-2) 2px 2px;
+    border-block-start: 1px solid var(--quirk-fill);
+  }
+  /* One pixel, so the rows do not cover the inner line. */
+  &:has(> table) {
+    --_padding: 1px;
+    overflow-x: auto;
+    & > table {
+      margin: 0;
+    }
+  }
+}
+dialog {
+  width: min(576px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100% - 48px);
+  outline: none;
+  overscroll-behavior: contain;
+  box-shadow:
+    0 0 0 1px var(--quirk-hairline),
+    inset 0 0 0 1px var(--quirk-fill),
+    var(--quirk-shadow-lg);
+  &::backdrop {
+    background-color: var(--quirk-recessed);
+    opacity: 0.8;
+  }
+  & > :is(h1, h2, h3):first-child,
+  & > form > :is(h1, h2, h3):first-child {
+    font-size: var(--quirk-text-lg);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--quirk-text-base);
+  line-height: 1.5;
+}
+th,
+td {
+  padding: var(--quirk-space-3);
+  text-align: start;
+}
+th {
+  font-weight: 600;
+}
+thead th {
+  background-color: var(--quirk-base);
+  border-block-end: 1px solid var(--quirk-fill);
+}
+tbody tr {
+  background-color: var(--quirk-base);
+  &:nth-child(even) {
+    background-color: var(--quirk-elevated);
+  }
+}
+
+/* Badges: `secondary`, `outline`, `info`, `success`, `warning` or `error` */
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--quirk-space-1);
+  width: fit-content;
+  padding: 2px var(--quirk-space-2);
+  border-radius: var(--quirk-radius-full);
+  font-size: var(--quirk-text-xs);
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  color: var(--quirk-text-inverse);
+  background-color: var(--quirk-contrast);
+  &.secondary {
+    color: var(--quirk-text);
+    background-color: var(--quirk-fill);
+  }
+  &.outline {
+    color: var(--quirk-text);
+    background-color: var(--quirk-base);
+    box-shadow: inset 0 0 0 1px var(--quirk-fill);
+  }
+}
+
+/* Banners: information, or `warning`, `error` or `neutral` */
+.banner {
+  padding: var(--quirk-space-3) var(--quirk-space-4);
+  border-radius: var(--quirk-radius-lg);
+  font-size: var(--quirk-text-base);
+  line-height: 1.375;
+  & > * + p {
+    margin-block-start: 2px;
+  }
+  & a:not(.button) {
+    color: inherit;
+  }
+}
+.banner,
+.badge.info {
+  color: var(--quirk-text-info);
+  background-color: var(--quirk-info-tint);
+}
+.badge.success {
+  color: var(--quirk-text-success);
+  background-color: var(--quirk-success-tint);
+}
+:is(.banner, .badge).warning {
+  color: var(--quirk-text-warning);
+  background-color: var(--quirk-warning-tint);
+}
+:is(.banner, .badge).error {
+  color: var(--quirk-text-danger);
+  background-color: var(--quirk-danger-tint);
+}
+.banner.neutral {
+  color: var(--quirk-text);
+  background-color: color-mix(in oklch, var(--quirk-contrast) 5%, transparent);
+}
+
+/* Progress. Without a value it keeps the browser's own animation. */
+progress {
+  width: 100%;
+  &[value] {
+    appearance: none;
+    display: block;
+    height: 8px;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--quirk-radius-full);
+    background-color: var(--quirk-fill);
+    &::-webkit-progress-bar {
+      background-color: transparent;
+    }
+    &::-webkit-progress-value {
+      border-radius: var(--quirk-radius-full);
+      background-color: var(--quirk-brand);
+    }
+    &::-moz-progress-bar {
+      border-radius: var(--quirk-radius-full);
+      background-color: var(--quirk-brand);
+    }
+  }
+}
+
+/* Details */
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--quirk-space-1);
+  width: fit-content;
+  border-radius: var(--quirk-radius-sm);
+  outline: none;
+  font-weight: 500;
+  line-height: 20px;
+  user-select: none;
+  cursor: pointer;
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &::after {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    transition: rotate var(--quirk-duration-fast);
+  }
+  [open] > &::after {
+    rotate: 180deg;
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--quirk-brand);
+  }
+  & + * {
+    margin-block-start: var(--quirk-space-2);
+  }
+}
+
+[hidden]:not([hidden='until-found']) {
+  display: none !important;
+}
+
+/* High contrast modes remove shadows and backgrounds, so the edges and check marks come from the system. */
+@media (forced-colors: active) {
+  :is(button, .button, input, select, textarea, .badge, .banner) {
+    border: 1px solid;
+  }
+  :is(.card, dialog) {
+    border-width: 1px;
+  }
+  :is(a, button, .button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  input:is([type='checkbox'], [type='radio']) {
+    appearance: auto;
+    &::before {
+      display: none;
+    }
+  }
+  input[type='checkbox'][role='switch'] {
+    width: 16px;
+  }
+  summary::after {
+    background-color: CanvasText;
+  }
+}

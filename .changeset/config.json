@@ -2,6 +2,6 @@
   "$schema": "https://unpkg.com/@changesets/config/schema.json",
   "changelog": "@changesets/cli/changelog",
   "access": "public",
-  "fixed": [["@quirk-ui/react", "@quirk-ui/cli"]],
+  "fixed": [["@quirk-ui/react", "@quirk-ui/cli", "@quirk-ui/css"]],
   "baseBranch": "main"
 }

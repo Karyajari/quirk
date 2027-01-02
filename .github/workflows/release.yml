@@ -35,7 +35,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+      - id: changesets
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           publish-script: pnpm release
           create-github-releases: true
+      # For people who want to host the stylesheet themselves.
+      - if: contains(steps.changesets.outputs.published-packages, '@quirk-ui/css')
+        run: gh release upload "@quirk-ui/css@$(node -p "require('./packages/css/package.json').version")" packages/css/dist/quirk.css
+        env:
+          GH_TOKEN: ${{ github.token }}
