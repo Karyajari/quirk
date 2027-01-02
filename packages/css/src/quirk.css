@@ -478,6 +478,8 @@ input[type='checkbox'][role='switch'] {
 .card,
 dialog {
   --_padding: var(--quirk-space-4);
+  /* What the browser leaves of the outer radius inside the border. */
+  --_corner: calc(var(--quirk-radius-xl) - var(--quirk-space-1-5));
   padding: var(--_padding);
   border: var(--quirk-space-1-5) solid var(--quirk-elevated);
   border-radius: var(--quirk-radius-xl);
@@ -491,13 +493,38 @@ dialog {
     display: flex;
     align-items: center;
     gap: var(--quirk-space-2);
+    position: relative;
     margin-inline: calc(-1 * var(--_padding));
     background-color: var(--quirk-elevated);
+  }
+  /* The rounded edge of the body. The shadow fills the corners outside the curve. The clip overlaps the frame by a pixel, so no seam shows. */
+  & > header::after,
+  & > footer::before,
+  & > form > footer::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: var(--quirk-radius-xl);
+    border: 1px solid var(--quirk-fill);
+    box-shadow: 0 0 0 var(--quirk-radius-xl) var(--quirk-elevated);
+    pointer-events: none;
+  }
+  & > header::after {
+    inset-block-start: 100%;
+    clip-path: inset(-1px 0 1px);
+    border-block-end: 0;
+    border-radius: var(--_corner) var(--_corner) 0 0;
+  }
+  & > footer::before,
+  & > form > footer::before {
+    inset-block-end: 100%;
+    clip-path: inset(1px 0 -1px);
+    border-block-start: 0;
+    border-radius: 0 0 var(--_corner) var(--_corner);
   }
   & > header {
     margin-block-start: calc(-1 * var(--_padding));
     padding: 2px var(--quirk-space-4) var(--quirk-space-2);
-    border-block-end: 1px solid var(--quirk-fill);
     font-weight: 500;
     color: var(--quirk-text-subtle);
     & > :is(h1, h2, h3, h4, h5, h6) {
@@ -513,14 +540,25 @@ dialog {
     justify-content: flex-end;
     margin-block: var(--quirk-space-4) calc(-1 * var(--_padding));
     padding: var(--quirk-space-2) 2px 2px;
-    border-block-start: 1px solid var(--quirk-fill);
   }
-  /* One pixel, so the rows do not cover the inner line. */
+  /* The table is the body, with its own edge. */
   &:has(> table) {
-    --_padding: 1px;
+    --_padding: 0px;
     overflow-x: auto;
+    background-color: var(--quirk-elevated);
+    box-shadow: 0 0 0 1px var(--quirk-hairline);
     & > table {
       margin: 0;
+      overflow: hidden;
+      border: 1px solid var(--quirk-fill);
+      border-radius: var(--quirk-radius-lg);
+    }
+    & > header::after,
+    & > footer::before {
+      content: none;
+    }
+    & > footer {
+      margin-block-start: 0;
     }
   }
 }
