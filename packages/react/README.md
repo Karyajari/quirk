@@ -32,4 +32,6 @@ That is all you need to use the components. To write your own StyleX styles, cop
 
 `@quirk-ui/react/chart` also needs `echarts`, and `@quirk-ui/react/code-block` and `@quirk-ui/react/code-input` need `shiki`. `@quirk-ui/react/rich-text-editor` needs `@tiptap/react`, `@tiptap/pm` and `@tiptap/starter-kit`.
 
+For plain HTML without React, use [`@quirk-ui/css`](https://quirk.karyajari.id/docs/html), one stylesheet from a CDN.
+
 Change colours, sizes and radii with the `--quirk-*` CSS variables. [Theming](https://quirk.karyajari.id/docs/theming) lists them. To edit a component itself, copy its source with [`npx @quirk-ui/cli eject button`](https://quirk.karyajari.id/docs/cli).

@@ -1,0 +1,193 @@
+---
+title: Plain HTML
+description: The Quirk look from a CDN, without React, npm or a build.
+---
+
+One stylesheet makes normal HTML look like Quirk. Use it for a prototype, an internal tool or a page that your server renders. For the real components, [install the React package](/docs/installation).
+
+## Start
+
+Save this as `index.html` and open it:
+
+```html title="index.html"
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>My page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@quirk-ui/css@0.4/dist/quirk.css" />
+  </head>
+  <body>
+    <main>
+      <h1>New project</h1>
+      <p>You can change all of this later.</p>
+      <form class="card">
+        <label>Name <input name="name" required /></label>
+        <label>
+          Region
+          <select name="region">
+            <option>Jakarta</option>
+            <option>Singapore</option>
+          </select>
+        </label>
+        <label><input type="checkbox" name="backups" role="switch" checked /> Daily backups</label>
+        <button class="primary">Create project</button>
+      </form>
+    </main>
+  </body>
+</html>
+```
+
+`@0.4` gets fixes, but no changes that can break your page. The file is about 6 kB compressed.
+
+To host it yourself, download `quirk.css` from the [releases on GitHub](https://github.com/Karyajari/quirk/releases).
+
+It styles every button, field, table and heading on the page, so do not add it to a page that also uses the React components.
+
+## Buttons
+
+```html
+<div class="row">
+  <button class="primary">Save</button>
+  <button>Cancel</button>
+  <button class="outline">Export</button>
+  <button class="ghost">Skip</button>
+  <button class="destructive">Delete</button>
+  <a class="button" href="/docs">Read the docs</a>
+</div>
+```
+
+Add `sm` or `lg` for another size. Both also work on text fields and selects.
+
+## Forms
+
+Put the control inside its label. For help text that a screen reader reads after the name, use a `field` and `aria-describedby`:
+
+```html
+<form>
+  <label>Email <input type="email" name="email" placeholder="you@example.com" required /></label>
+  <div class="field">
+    <label for="slug">Slug</label>
+    <input id="slug" name="slug" aria-describedby="slug-help" aria-invalid="true" />
+    <small id="slug-help">This slug is already in use.</small>
+  </div>
+  <label>Notes <textarea name="notes" rows="3"></textarea></label>
+  <fieldset>
+    <legend>Plan</legend>
+    <label><input type="radio" name="plan" value="hobby" checked /> Hobby</label>
+    <label><input type="radio" name="plan" value="team" /> Team</label>
+  </fieldset>
+  <label><input type="checkbox" name="terms" required /> I accept the terms</label>
+  <label>Volume <input type="range" name="volume" /></label>
+  <button class="primary">Send</button>
+</form>
+```
+
+A field turns red when the browser finds it invalid after an edit, or when it has `aria-invalid="true"`. The `<small>` after it turns red too.
+
+## Cards and tables
+
+`<header>` and `<footer>` are optional. A card that holds a table scrolls when the table is too wide.
+
+```html
+<section class="card">
+  <header><h2>Services</h2></header>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>api</td><td><span class="badge success">Running</span></td></tr>
+      <tr><td>worker</td><td><span class="badge error">Failed</span></td></tr>
+    </tbody>
+  </table>
+</section>
+```
+
+## Layout
+
+`<main>` is a centred column. `row` puts things next to each other, and `grid` makes equal columns that wrap on narrow screens.
+
+```html
+<div class="grid">
+  <div class="card">
+    <small>Storage</small>
+    <h3>42 of 100 GB</h3>
+    <progress value="42" max="100" aria-label="Storage used"></progress>
+  </div>
+  <div class="card">
+    <small>Requests</small>
+    <h3>1.2 million</h3>
+  </div>
+</div>
+```
+
+## Messages
+
+```html
+<div class="banner">A new version is available.</div>
+<div class="banner warning"><strong>Your trial ends soon</strong><p>Add a card to keep your projects.</p></div>
+<div class="banner error" role="alert">The upload failed.</div>
+
+<div class="row">
+  <span class="badge">New</span>
+  <span class="badge secondary">Draft</span>
+  <span class="badge outline">v2</span>
+  <span class="badge info">Info</span>
+  <span class="badge success">Live</span>
+  <span class="badge warning">Slow</span>
+  <span class="badge error">Down</span>
+</div>
+```
+
+A banner can also be `neutral`.
+
+## Dialogs and details
+
+The browser opens and closes both. It also handles the focus and the Escape key of the dialog.
+
+```html
+<button onclick="document.getElementById('remove').showModal()">Delete project</button>
+
+<dialog id="remove" aria-labelledby="remove-title">
+  <form method="dialog">
+    <h2 id="remove-title">Delete this project?</h2>
+    <p>You cannot undo this.</p>
+    <footer>
+      <button>Cancel</button>
+      <button class="destructive" value="delete">Delete</button>
+    </footer>
+  </form>
+</dialog>
+
+<details>
+  <summary>Advanced</summary>
+  <p>Settings that most projects never need.</p>
+</details>
+```
+
+## Colours and dark mode
+
+The page follows the system setting. To fix one mode, set it on the root element, or on any part of the page:
+
+```html
+<html data-mode="dark"></html>
+```
+
+Every [token](/docs/theming) works here. Your own CSS always wins over Quirk's:
+
+```html
+<style>
+  :root {
+    --quirk-brand: #6d28d9;
+  }
+  main {
+    max-width: 640px;
+  }
+</style>
+```
+
+## What is not included
+
+Comboboxes, date pickers, menus, toasts and tabs need JavaScript, so they are only in the [React package](/docs/installation).

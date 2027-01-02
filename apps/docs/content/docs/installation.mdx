@@ -1,9 +1,16 @@
 ---
 title: Installation
-description: Add Quirk UI to a React 19 app.
+description: Add Quirk UI to a React 19 app, or to plain HTML from a CDN.
 ---
 
-## Install
+There are two ways to use Quirk UI:
+
+| You have | Use |
+| --- | --- |
+| A React 19 app | [The components from npm](#react) |
+| Plain HTML, or a page that your server renders | [One stylesheet from a CDN](#cdn) |
+
+## React
 
 ```npm
 npm install @quirk-ui/react @stylexjs/stylex
@@ -34,11 +41,33 @@ body {
 }
 ```
 
-That is the whole installation. Continue only if you need something from the next section.
+That is the whole installation. Continue with the [optional setup](#optional-setup) only if you need something from it.
 
 You can also import from `@quirk-ui/react`. The chart, code block, code input and rich text editor are the exceptions: they need extra packages, so they only have their own paths.
 
+## CDN
+
+Without React or a build, add this to the `<head>` of your page:
+
+```html title="index.html"
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@quirk-ui/css@0.4/dist/quirk.css" />
+```
+
+Then write normal HTML:
+
+```html
+<form class="card">
+  <label>Email <input type="email" name="email" /></label>
+  <button class="primary">Save</button>
+</form>
+```
+
+It has the look, but not the parts that need JavaScript, such as menus and comboboxes. [Plain HTML](/docs/html) has a starter page and every class.
+
 ## Optional setup
+
+This section is for the React components.
+
 
 | You want to | You need |
 | --- | --- |

@@ -10,6 +10,7 @@ const icon = (paths: ReactNode) => (
 export const navIcons: Record<string, ReactNode> = {
   Introduction: icon(<path d="M8 4.5C6.5 3.4 4.5 3 2 3v9.500c2.5 0 4.5.4 6 1.500 1.5-1.100 3.5-1.500 6-1.500V3c-2.500 0-4.500.4-6 1.500Zm0 0V14" />),
   Installation: icon(<path d="M8 2.500V10M5 7l3 3 3-3M2.500 10.500v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2" />),
+  'Plain HTML': icon(<path d="M5 4.500 1.500 8 5 11.500M11 4.500 14.500 8 11 11.500M9.250 3l-2.500 10" />),
   Theming: icon(<path d="M8 2S3.500 6 3.500 9.500a4.500 4.500 0 0 0 9 0C12.500 6 8 2 8 2ZM8 11.500a2 2 0 0 1-2-2" />),
   'Customize with the CLI': icon(
     <>
