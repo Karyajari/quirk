@@ -114,6 +114,15 @@ test.each(['<label>A <input></label>', '<p>A</p>', '<fieldset></fieldset>'])('a 
   expect(button.getBoundingClientRect().top - button.previousElementSibling!.getBoundingClientRect().bottom).toBeCloseTo(16);
 });
 
+test('a card rounds its body next to a header, a footer and a table', () => {
+  const page = htmlPage(`<div class="card"><header>A</header><p>B</p><footer>C</footer></div><div class="card"><header>A</header>${htmlTable}</div>`);
+  const style = (selector: string, pseudo?: string) => page.defaultView!.getComputedStyle(page.querySelector(selector)!, pseudo);
+  expect(style('header', '::after').borderRadius).toBe('6px 6px 0px 0px');
+  expect(style('footer', '::before').borderRadius).toBe('0px 0px 6px 6px');
+  expect(style('table').borderRadius).toBe('8px');
+  expect(style('.card:has(table) header', '::after').content).toBe('none');
+});
+
 test.each(['light', 'dark'])('the examples in the guide are accessible in %s mode', async (mode) => {
   const style = document.createElement('style');
   style.dataset.quirkHtml = '';
