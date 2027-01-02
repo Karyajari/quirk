@@ -1,6 +1,6 @@
 {
   "name": "@quirk-ui/css",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "One stylesheet that gives plain HTML the Quirk look, without React or a build.",
   "homepage": "https://quirk.karyajari.id/docs/html",
   "license": "MIT",
