@@ -1,5 +1,11 @@
 # @quirk-ui/css
 
+## 0.4.1
+
+### Patch Changes
+
+- f0ce820: Round the corners of a card or dialog next to its `<header>` and `<footer>`, like the React card.
+
 ## 0.4.0
 
 ### Minor Changes
